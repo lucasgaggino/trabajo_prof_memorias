@@ -1,0 +1,1975 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{none/global//global/global}
+  \entry{kunertova2023drones}{article}{}
+    \name{author}{1}{}{%
+      {{hash=KD}{%
+         family={Kunertova},
+         familyi={K\bibinitperiod},
+         given={Dominika},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KD1}
+    \strng{fullhash}{KD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1080/00963402.2023.2178180
+    \endverb
+    \field{number}{2}
+    \field{pages}{95\bibrangedash 102}
+    \field{title}{The war in {Ukraine} shows the game-changing effect of drones
+  depends on the game}
+    \field{volume}{79}
+    \field{journaltitle}{Bulletin of the Atomic Scientists}
+    \field{year}{2023}
+  \endentry
+
+  \entry{watling2025tactical}{report}{}
+    \name{author}{2}{}{%
+      {{hash=WJ}{%
+         family={Watling},
+         familyi={W\bibinitperiod},
+         given={Jack},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=RN}{%
+         family={Reynolds},
+         familyi={R\bibinitperiod},
+         given={Nick},
+         giveni={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WJRN1}
+    \strng{fullhash}{WJRN1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Tactical Developments During the Third Year of the
+  {Russo-Ukrainian} War}
+    \verb{url}
+    \verb https://static.rusi.org/tactical-developments-third-year-russo-ukrain
+    \verb ian-war-february-2205.pdf
+    \endverb
+    \list{location}{1}{%
+      {London}%
+    }
+    \list{institution}{1}{%
+      {Royal United Services Institute (RUSI)}%
+    }
+    \field{type}{Special Report}
+    \field{day}{14}
+    \field{month}{02}
+    \field{year}{2025}
+  \endentry
+
+  \entry{hollenbeck2025costeffectiveness}{online}{}
+    \name{author}{6}{}{%
+      {{hash=HN}{%
+         family={Hollenbeck},
+         familyi={H\bibinitperiod},
+         given={Neil},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=AMH}{%
+         family={Altaf},
+         familyi={A\bibinitperiod},
+         given={Muhammed\bibnamedelima Hamza},
+         giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=AF}{%
+         family={Avila},
+         familyi={A\bibinitperiod},
+         given={Faith},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=RJ}{%
+         family={Ramirez},
+         familyi={R\bibinitperiod},
+         given={Javier},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SA}{%
+         family={Sharma},
+         familyi={S\bibinitperiod},
+         given={Anurag},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=JB}{%
+         family={Jensen},
+         familyi={J\bibinitperiod},
+         given={Benjamin},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {{Center for Strategic and International Studies (CSIS)}}%
+    }
+    \strng{namehash}{HN+1}
+    \strng{fullhash}{HNAMHAFRJSAJB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Calculating the Cost-Effectiveness of {Russia}'s Drone
+  Strikes}
+    \verb{url}
+    \verb https://www.csis.org/analysis/calculating-cost-effectiveness-russias-
+    \verb drone-strikes
+    \endverb
+    \field{day}{19}
+    \field{month}{02}
+    \field{year}{2025}
+  \endentry
+
+  \entry{parker1996military}{book}{}
+    \name{author}{1}{}{%
+      {{hash=PG}{%
+         family={Parker},
+         familyi={P\bibinitperiod},
+         given={Geoffrey},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Cambridge University Press}%
+    }
+    \strng{namehash}{PG1}
+    \strng{fullhash}{PG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{edition}{2}
+    \field{isbn}{9780521479585}
+    \field{title}{The Military Revolution: Military Innovation and the Rise of
+  the {West}, 1500--1800}
+    \list{location}{1}{%
+      {Cambridge}%
+    }
+    \field{year}{1996}
+  \endentry
+
+  \entry{nasa2008sr71}{online}{}
+    \name{author}{1}{}{%
+      {{hash=N}{%
+         family={{NASA Armstrong Flight Research Center}},
+         familyi={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{N1}
+    \strng{fullhash}{N1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{subtitle}{Fact Sheet FS-2008-6-030-DFRC}
+    \field{title}{{SR-71} Blackbird}
+    \verb{url}
+    \verb https://www.nasa.gov/wp-content/uploads/2021/09/495839main_FS-030_SR-
+    \verb 71.pdf
+    \endverb
+    \field{year}{2008}
+  \endentry
+
+  \entry{watling2023meatgrinder}{report}{}
+    \name{author}{2}{}{%
+      {{hash=WJ}{%
+         family={Watling},
+         familyi={W\bibinitperiod},
+         given={Jack},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=RN}{%
+         family={Reynolds},
+         familyi={R\bibinitperiod},
+         given={Nick},
+         giveni={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WJRN1}
+    \strng{fullhash}{WJRN1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Meatgrinder: Russian Tactics in the Second Year of Its
+  Invasion of {Ukraine}}
+    \verb{url}
+    \verb https://static.rusi.org/403-SR-Russian-Tactics-web-final.pdf
+    \endverb
+    \list{location}{1}{%
+      {London}%
+    }
+    \list{institution}{1}{%
+      {Royal United Services Institute (RUSI)}%
+    }
+    \field{type}{Special Report}
+    \field{month}{05}
+    \field{year}{2023}
+  \endentry
+
+  \entry{mosser2026tank}{article}{}
+    \name{author}{1}{}{%
+      {{hash=MJ}{%
+         family={Mosser},
+         familyi={M\bibinitperiod},
+         given={Josiah},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MJ1}
+    \strng{fullhash}{MJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1080/03071847.2026.2638134
+    \endverb
+    \field{number}{2}
+    \field{pages}{116\bibrangedash 125}
+    \field{title}{Principles of Modern Tank Design}
+    \field{volume}{171}
+    \field{journaltitle}{The {RUSI} Journal}
+    \field{year}{2026}
+  \endentry
+
+  \entry{usarmy2022fm30}{manual}{}
+    \name{author}{1}{}{%
+      {{hash=H}{%
+         family={{Headquarters, Department of the Army}},
+         familyi={H\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {U.S. Army}%
+    }
+    \strng{namehash}{H1}
+    \strng{fullhash}{H1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{{FM} 3-0: Operations}
+    \verb{url}
+    \verb https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43326-FM_3-0-000-WEB-
+    \verb 1.pdf
+    \endverb
+    \list{location}{1}{%
+      {Washington, DC}%
+    }
+    \field{month}{10}
+    \field{year}{2022}
+  \endentry
+
+  \entry{molloy2026drones}{report}{}
+    \name{author}{1}{}{%
+      {{hash=MO}{%
+         family={Molloy},
+         familyi={M\bibinitperiod},
+         given={Oleksandra},
+         giveni={O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MO1}
+    \strng{fullhash}{MO1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Drones in Modern Warfare (2024--2026): Lessons Learnt from
+  the War in {Ukraine}}
+    \verb{url}
+    \verb https://researchcentre.army.gov.au/library/occasional-papers/drones-m
+    \verb odern-warfare-2024-2026
+    \endverb
+    \list{institution}{1}{%
+      {Australian Army Research Centre}%
+    }
+    \field{type}{Occasional Paper}
+    \field{year}{2026}
+  \endentry
+
+  \entry{kang2020protect}{article}{}
+    \name{author}{5}{}{%
+      {{hash=KH}{%
+         family={Kang},
+         familyi={K\bibinitperiod},
+         given={Honggu},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=JJ}{%
+         family={Joung},
+         familyi={J\bibinitperiod},
+         given={Jingon},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=KJ}{%
+         family={Kim},
+         familyi={K\bibinitperiod},
+         given={Jinyoung},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=KJ}{%
+         family={Kang},
+         familyi={K\bibinitperiod},
+         given={Joonhyuk},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=CYS}{%
+         family={Cho},
+         familyi={C\bibinitperiod},
+         given={Yong\bibnamedelima Soo},
+         giveni={Y\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KH+1}
+    \strng{fullhash}{KHJJKJKJCYS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/ACCESS.2020.3023473
+    \endverb
+    \field{pages}{168671\bibrangedash 168710}
+    \field{title}{Protect Your Sky: A Survey of Counter Unmanned Aerial Vehicle
+  Systems}
+    \field{volume}{8}
+    \field{journaltitle}{IEEE Access}
+    \field{year}{2020}
+  \endentry
+
+  \entry{lecun2015deep}{article}{}
+    \name{author}{3}{}{%
+      {{hash=LY}{%
+         family={LeCun},
+         familyi={L\bibinitperiod},
+         given={Yann},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=BY}{%
+         family={Bengio},
+         familyi={B\bibinitperiod},
+         given={Yoshua},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=HG}{%
+         family={Hinton},
+         familyi={H\bibinitperiod},
+         given={Geoffrey},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LYBYHG1}
+    \strng{fullhash}{LYBYHG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1038/nature14539
+    \endverb
+    \field{number}{7553}
+    \field{pages}{436\bibrangedash 444}
+    \field{title}{Deep learning}
+    \field{volume}{521}
+    \field{journaltitle}{Nature}
+    \field{year}{2015}
+  \endentry
+
+  \entry{krizhevsky2012imagenet}{inproceedings}{}
+    \name{author}{3}{}{%
+      {{hash=KA}{%
+         family={Krizhevsky},
+         familyi={K\bibinitperiod},
+         given={Alex},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=SI}{%
+         family={Sutskever},
+         familyi={S\bibinitperiod},
+         given={Ilya},
+         giveni={I\bibinitperiod},
+      }}%
+      {{hash=HGE}{%
+         family={Hinton},
+         familyi={H\bibinitperiod},
+         given={Geoffrey\bibnamedelima E.},
+         giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KASIHGE1}
+    \strng{fullhash}{KASIHGE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems}
+    \field{pages}{1097\bibrangedash 1105}
+    \field{title}{{ImageNet} Classification with Deep Convolutional Neural
+  Networks}
+    \field{volume}{25}
+    \field{year}{2012}
+  \endentry
+
+  \entry{redmon2016yolo}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=RJ}{%
+         family={Redmon},
+         familyi={R\bibinitperiod},
+         given={Joseph},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=DS}{%
+         family={Divvala},
+         familyi={D\bibinitperiod},
+         given={Santosh},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=GR}{%
+         family={Girshick},
+         familyi={G\bibinitperiod},
+         given={Ross},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=FA}{%
+         family={Farhadi},
+         familyi={F\bibinitperiod},
+         given={Ali},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RJ+1}
+    \strng{fullhash}{RJDSGRFA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the {IEEE} Conference on Computer Vision
+  and Pattern Recognition ({CVPR})}
+    \field{pages}{779\bibrangedash 788}
+    \field{title}{You Only Look Once: Unified, Real-Time Object Detection}
+    \field{year}{2016}
+  \endentry
+
+  \entry{jocher2026yolo26}{misc}{}
+    \name{author}{6}{}{%
+      {{hash=JG}{%
+         family={Jocher},
+         familyi={J\bibinitperiod},
+         given={Glenn},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=QJ}{%
+         family={Qiu},
+         familyi={Q\bibinitperiod},
+         given={Jing},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=LM}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Mengyu},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=LS}{%
+         family={Lyu},
+         familyi={L\bibinitperiod},
+         given={Shuai},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=AFC}{%
+         family={Akyon},
+         familyi={A\bibinitperiod},
+         given={Fatih\bibnamedelima Cagatay},
+         giveni={F\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=KME}{%
+         family={Kalfaoglu},
+         familyi={K\bibinitperiod},
+         given={Muhammet\bibnamedelima Esat},
+         giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{JG+1}
+    \strng{fullhash}{JGQJLMLSAFCKME1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.48550/arXiv.2606.03748
+    \endverb
+    \verb{eprint}
+    \verb 2606.03748
+    \endverb
+    \field{title}{Ultralytics {YOLO26}: Unified Real-Time End-to-End Vision
+  Models}
+    \verb{url}
+    \verb https://arxiv.org/abs/2606.03748
+    \endverb
+    \field{eprinttype}{arXiv}
+    \field{eprintclass}{cs.CV}
+    \field{year}{2026}
+  \endentry
+
+  \entry{lin2014coco}{inproceedings}{}
+    \name{author}{8}{}{%
+      {{hash=LTY}{%
+         family={Lin},
+         familyi={L\bibinitperiod},
+         given={Tsung-Yi},
+         giveni={T\bibinithyphendelim Y\bibinitperiod},
+      }}%
+      {{hash=MM}{%
+         family={Maire},
+         familyi={M\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BS}{%
+         family={Belongie},
+         familyi={B\bibinitperiod},
+         given={Serge},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=HJ}{%
+         family={Hays},
+         familyi={H\bibinitperiod},
+         given={James},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=PP}{%
+         family={Perona},
+         familyi={P\bibinitperiod},
+         given={Pietro},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=RD}{%
+         family={Ramanan},
+         familyi={R\bibinitperiod},
+         given={Deva},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=DP}{%
+         family={Doll{\'a}r},
+         familyi={D\bibinitperiod},
+         given={Piotr},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=ZCL}{%
+         family={Zitnick},
+         familyi={Z\bibinitperiod},
+         given={C.\bibnamedelima Lawrence},
+         giveni={C\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LTY+1}
+    \strng{fullhash}{LTYMMBSHJPPRDDPZCL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{European Conference on Computer Vision ({ECCV})}
+    \field{pages}{740\bibrangedash 755}
+    \field{title}{Microsoft {COCO}: Common Objects in Context}
+    \field{year}{2014}
+  \endentry
+
+  \entry{ren2015faster}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=RS}{%
+         family={Ren},
+         familyi={R\bibinitperiod},
+         given={Shaoqing},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=HK}{%
+         family={He},
+         familyi={H\bibinitperiod},
+         given={Kaiming},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=GR}{%
+         family={Girshick},
+         familyi={G\bibinitperiod},
+         given={Ross},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Jian},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RS+1}
+    \strng{fullhash}{RSHKGRSJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems
+  ({NeurIPS})}
+    \field{title}{Faster {R-CNN}: Towards Real-Time Object Detection with
+  Region Proposal Networks}
+    \field{year}{2015}
+  \endentry
+
+  \entry{pan2010survey}{article}{}
+    \name{author}{2}{}{%
+      {{hash=PSJ}{%
+         family={Pan},
+         familyi={P\bibinitperiod},
+         given={Sinno\bibnamedelima Jialin},
+         giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=YQ}{%
+         family={Yang},
+         familyi={Y\bibinitperiod},
+         given={Qiang},
+         giveni={Q\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{PSJYQ1}
+    \strng{fullhash}{PSJYQ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/TKDE.2009.191
+    \endverb
+    \field{number}{10}
+    \field{pages}{1345\bibrangedash 1359}
+    \field{title}{A Survey on Transfer Learning}
+    \field{volume}{22}
+    \field{journaltitle}{IEEE Transactions on Knowledge and Data Engineering}
+    \field{year}{2010}
+  \endentry
+
+  \entry{shorten2019survey}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SC}{%
+         family={Shorten},
+         familyi={S\bibinitperiod},
+         given={Connor},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=KTM}{%
+         family={Khoshgoftaar},
+         familyi={K\bibinitperiod},
+         given={Taghi\bibnamedelima M.},
+         giveni={T\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SCKTM1}
+    \strng{fullhash}{SCKTM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1186/s40537-019-0197-0
+    \endverb
+    \field{pages}{60}
+    \field{title}{A survey on Image Data Augmentation for Deep Learning}
+    \field{volume}{6}
+    \field{journaltitle}{Journal of Big Data}
+    \field{year}{2019}
+  \endentry
+
+  \entry{cubuk2020randaugment}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=CED}{%
+         family={Cubuk},
+         familyi={C\bibinitperiod},
+         given={Ekin\bibnamedelima D.},
+         giveni={E\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=ZB}{%
+         family={Zoph},
+         familyi={Z\bibinitperiod},
+         given={Barret},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Shlens},
+         familyi={S\bibinitperiod},
+         given={Jonathon},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=LQV}{%
+         family={Le},
+         familyi={L\bibinitperiod},
+         given={Quoc\bibnamedelima V.},
+         giveni={Q\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CED+1}
+    \strng{fullhash}{CEDZBSJLQV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the {IEEE/CVF} Conference on Computer
+  Vision and Pattern Recognition Workshops}
+    \field{pages}{702\bibrangedash 703}
+    \field{title}{{RandAugment}: Practical Automated Data Augmentation with a
+  Reduced Search Space}
+    \field{year}{2020}
+  \endentry
+
+  \entry{everingham2010pascal}{article}{}
+    \name{author}{5}{}{%
+      {{hash=EM}{%
+         family={Everingham},
+         familyi={E\bibinitperiod},
+         given={Mark},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=VGL}{%
+         family={Van\bibnamedelima Gool},
+         familyi={V\bibinitperiod\bibinitdelim G\bibinitperiod},
+         given={Luc},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=WCKI}{%
+         family={Williams},
+         familyi={W\bibinitperiod},
+         given={Christopher K.\bibnamedelima I.},
+         giveni={C\bibinitperiod\bibinitdelim K\bibinitperiod\bibinitdelim
+  I\bibinitperiod},
+      }}%
+      {{hash=WJ}{%
+         family={Winn},
+         familyi={W\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=ZA}{%
+         family={Zisserman},
+         familyi={Z\bibinitperiod},
+         given={Andrew},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{EM+1}
+    \strng{fullhash}{EMVGLWCKIWJZA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1007/s11263-009-0275-4
+    \endverb
+    \field{number}{2}
+    \field{pages}{303\bibrangedash 338}
+    \field{title}{The {PASCAL} Visual Object Classes ({VOC}) Challenge}
+    \field{volume}{88}
+    \field{journaltitle}{International Journal of Computer Vision}
+    \field{year}{2010}
+  \endentry
+
+  \entry{gonzalez2018digital}{book}{}
+    \name{author}{2}{}{%
+      {{hash=GRC}{%
+         family={Gonzalez},
+         familyi={G\bibinitperiod},
+         given={Rafael\bibnamedelima C.},
+         giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=WRE}{%
+         family={Woods},
+         familyi={W\bibinitperiod},
+         given={Richard\bibnamedelima E.},
+         giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Pearson}%
+    }
+    \strng{namehash}{GRCWRE1}
+    \strng{fullhash}{GRCWRE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{edition}{4}
+    \field{title}{Digital Image Processing}
+    \field{year}{2018}
+  \endentry
+
+  \entry{durrant2006simultaneous}{article}{}
+    \name{author}{2}{}{%
+      {{hash=DWH}{%
+         family={Durrant-Whyte},
+         familyi={D\bibinithyphendelim W\bibinitperiod},
+         given={Hugh},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=BT}{%
+         family={Bailey},
+         familyi={B\bibinitperiod},
+         given={Tim},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DWHBT1}
+    \strng{fullhash}{DWHBT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{2}
+    \field{pages}{99\bibrangedash 110}
+    \field{title}{Simultaneous Localization and Mapping: Part {I}}
+    \field{volume}{13}
+    \field{journaltitle}{IEEE Robotics \& Automation Magazine}
+    \field{year}{2006}
+  \endentry
+
+  \entry{thrun2005probabilistic}{book}{}
+    \name{author}{3}{}{%
+      {{hash=TS}{%
+         family={Thrun},
+         familyi={T\bibinitperiod},
+         given={Sebastian},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=BW}{%
+         family={Burgard},
+         familyi={B\bibinitperiod},
+         given={Wolfram},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=FD}{%
+         family={Fox},
+         familyi={F\bibinitperiod},
+         given={Dieter},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {MIT Press}%
+    }
+    \strng{namehash}{TSBWFD1}
+    \strng{fullhash}{TSBWFD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Probabilistic Robotics}
+    \field{year}{2005}
+  \endentry
+
+  \entry{montemerlo2002fastslam}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=MM}{%
+         family={Montemerlo},
+         familyi={M\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=TS}{%
+         family={Thrun},
+         familyi={T\bibinitperiod},
+         given={Sebastian},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=KD}{%
+         family={Koller},
+         familyi={K\bibinitperiod},
+         given={Daphne},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=WB}{%
+         family={Wegbreit},
+         familyi={W\bibinitperiod},
+         given={Ben},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MM+1}
+    \strng{fullhash}{MMTSKDWB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the {AAAI} National Conference on
+  Artificial Intelligence}
+    \field{pages}{593\bibrangedash 598}
+    \field{title}{{FastSLAM}: A Factored Solution to the Simultaneous
+  Localization and Mapping Problem}
+    \field{year}{2002}
+  \endentry
+
+  \entry{montemerlo2003fastslam}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=MM}{%
+         family={Montemerlo},
+         familyi={M\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=TS}{%
+         family={Thrun},
+         familyi={T\bibinitperiod},
+         given={Sebastian},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=KD}{%
+         family={Koller},
+         familyi={K\bibinitperiod},
+         given={Daphne},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=WB}{%
+         family={Wegbreit},
+         familyi={W\bibinitperiod},
+         given={Ben},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MM+1}
+    \strng{fullhash}{MMTSKDWB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the {AAAI} National Conference on
+  Artificial Intelligence}
+    \field{pages}{341\bibrangedash 346}
+    \field{title}{{FastSLAM} 2.0: An Improved Particle Filtering Algorithm for
+  Simultaneous Localization and Mapping}
+    \field{year}{2003}
+  \endentry
+
+  \entry{kalman1960new}{article}{}
+    \name{author}{1}{}{%
+      {{hash=KRE}{%
+         family={Kalman},
+         familyi={K\bibinitperiod},
+         given={Rudolph\bibnamedelima E.},
+         giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KRE1}
+    \strng{fullhash}{KRE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1115/1.3662552
+    \endverb
+    \field{number}{1}
+    \field{pages}{35\bibrangedash 45}
+    \field{title}{A New Approach to Linear Filtering and Prediction Problems}
+    \field{volume}{82}
+    \field{journaltitle}{Journal of Basic Engineering}
+    \field{year}{1960}
+  \endentry
+
+  \entry{grisetti2010tutorial}{article}{}
+    \name{author}{3}{}{%
+      {{hash=GG}{%
+         family={Grisetti},
+         familyi={G\bibinitperiod},
+         given={Giorgio},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=SC}{%
+         family={Stachniss},
+         familyi={S\bibinitperiod},
+         given={Cyrill},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=BW}{%
+         family={Burgard},
+         familyi={B\bibinitperiod},
+         given={Wolfram},
+         giveni={W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GGSCBW1}
+    \strng{fullhash}{GGSCBW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{4}
+    \field{pages}{31\bibrangedash 43}
+    \field{title}{A Tutorial on Graph-Based {SLAM}}
+    \field{volume}{2}
+    \field{journaltitle}{IEEE Intelligent Transportation Systems Magazine}
+    \field{year}{2010}
+  \endentry
+
+  \entry{bailey2006simultaneous}{article}{}
+    \name{author}{2}{}{%
+      {{hash=BT}{%
+         family={Bailey},
+         familyi={B\bibinitperiod},
+         given={Tim},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=DWH}{%
+         family={Durrant-Whyte},
+         familyi={D\bibinithyphendelim W\bibinitperiod},
+         given={Hugh},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BTDWH1}
+    \strng{fullhash}{BTDWH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{3}
+    \field{pages}{108\bibrangedash 117}
+    \field{title}{Simultaneous Localization and Mapping ({SLAM}): Part {II}}
+    \field{volume}{13}
+    \field{journaltitle}{IEEE Robotics \& Automation Magazine}
+    \field{year}{2006}
+  \endentry
+
+  \entry{wang2007learning}{article}{}
+    \name{author}{5}{}{%
+      {{hash=WCC}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Chieh-Chih},
+         giveni={C\bibinithyphendelim C\bibinitperiod},
+      }}%
+      {{hash=TC}{%
+         family={Thorpe},
+         familyi={T\bibinitperiod},
+         given={Charles},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=TS}{%
+         family={Thrun},
+         familyi={T\bibinitperiod},
+         given={Sebastian},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=HM}{%
+         family={Hebert},
+         familyi={H\bibinitperiod},
+         given={Martial},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=DWH}{%
+         family={Durrant-Whyte},
+         familyi={D\bibinithyphendelim W\bibinitperiod},
+         given={Hugh},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WCC+1}
+    \strng{fullhash}{WCCTCTSHMDWH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{9}
+    \field{pages}{889\bibrangedash 916}
+    \field{title}{Simultaneous Localization, Mapping and Moving Object
+  Tracking}
+    \field{volume}{26}
+    \field{journaltitle}{International Journal of Robotics Research}
+    \field{year}{2007}
+  \endentry
+
+  \entry{lavalle2006planning}{book}{}
+    \name{author}{1}{}{%
+      {{hash=LSM}{%
+         family={LaValle},
+         familyi={L\bibinitperiod},
+         given={Steven\bibnamedelima M.},
+         giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Cambridge University Press}%
+    }
+    \strng{namehash}{LSM1}
+    \strng{fullhash}{LSM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Planning Algorithms}
+    \field{year}{2006}
+  \endentry
+
+  \entry{hart1968formal}{article}{}
+    \name{author}{3}{}{%
+      {{hash=HPE}{%
+         family={Hart},
+         familyi={H\bibinitperiod},
+         given={Peter\bibnamedelima E.},
+         giveni={P\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=NNJ}{%
+         family={Nilsson},
+         familyi={N\bibinitperiod},
+         given={Nils\bibnamedelima J.},
+         giveni={N\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=RB}{%
+         family={Raphael},
+         familyi={R\bibinitperiod},
+         given={Bertram},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HPENNJRB1}
+    \strng{fullhash}{HPENNJRB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{2}
+    \field{pages}{100\bibrangedash 107}
+    \field{title}{A Formal Basis for the Heuristic Determination of Minimum
+  Cost Paths}
+    \field{volume}{4}
+    \field{journaltitle}{IEEE Transactions on Systems Science and Cybernetics}
+    \field{year}{1968}
+  \endentry
+
+  \entry{russell2020aima}{book}{}
+    \name{author}{2}{}{%
+      {{hash=RS}{%
+         family={Russell},
+         familyi={R\bibinitperiod},
+         given={Stuart},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=NP}{%
+         family={Norvig},
+         familyi={N\bibinitperiod},
+         given={Peter},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Pearson}%
+    }
+    \strng{namehash}{RSNP1}
+    \strng{fullhash}{RSNP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{edition}{4}
+    \field{title}{Artificial Intelligence: A Modern Approach}
+    \field{year}{2020}
+  \endentry
+
+  \entry{dijkstra1959note}{article}{}
+    \name{author}{1}{}{%
+      {{hash=DEW}{%
+         family={Dijkstra},
+         familyi={D\bibinitperiod},
+         given={Edsger\bibnamedelima W.},
+         giveni={E\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DEW1}
+    \strng{fullhash}{DEW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{1}
+    \field{pages}{269\bibrangedash 271}
+    \field{title}{A Note on Two Problems in Connexion with Graphs}
+    \field{volume}{1}
+    \field{journaltitle}{Numerische Mathematik}
+    \field{year}{1959}
+  \endentry
+
+  \entry{lavalle1998rrt}{report}{}
+    \name{author}{1}{}{%
+      {{hash=LSM}{%
+         family={LaValle},
+         familyi={L\bibinitperiod},
+         given={Steven\bibnamedelima M.},
+         giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LSM1}
+    \strng{fullhash}{LSM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Rapidly-Exploring Random Trees: A New Tool for Path Planning}
+    \list{institution}{1}{%
+      {Computer Science Department, Iowa State University}%
+    }
+    \field{type}{techreport}
+    \field{year}{1998}
+  \endentry
+
+  \entry{geraerts2003creating}{inproceedings}{}
+    \name{author}{2}{}{%
+      {{hash=GR}{%
+         family={Geraerts},
+         familyi={G\bibinitperiod},
+         given={Roland},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=OMH}{%
+         family={Overmars},
+         familyi={O\bibinitperiod},
+         given={Mark\bibnamedelima H.},
+         giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GROMH1}
+    \strng{fullhash}{GROMH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proceedings of the {IEEE} International Conference on
+  Robotics and Automation ({ICRA})}
+    \field{pages}{382\bibrangedash 388}
+    \field{title}{Creating High-Speed Roads through Memory-Based Path Planning}
+    \field{year}{2003}
+  \endentry
+
+  \entry{astrom2006pid}{book}{}
+    \name{author}{2}{}{%
+      {{hash=AKJ}{%
+         family={{\AA}str{\"o}m},
+         familyi={{\AA}\bibinitperiod},
+         given={Karl\bibnamedelima J.},
+         giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=HT}{%
+         family={H{\"a}gglund},
+         familyi={H\bibinitperiod},
+         given={Tore},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{2}{%
+      {ISA -- The Instrumentation, Systems}%
+      {Automation Society}%
+    }
+    \strng{namehash}{AKJHT1}
+    \strng{fullhash}{AKJHT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Advanced {PID} Control}
+    \field{year}{2006}
+  \endentry
+
+  \entry{coulter1992pure}{report}{}
+    \name{author}{1}{}{%
+      {{hash=CRC}{%
+         family={Coulter},
+         familyi={C\bibinitperiod},
+         given={R.\bibnamedelima Craig},
+         giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CRC1}
+    \strng{fullhash}{CRC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Implementation of the Pure Pursuit Path Tracking Algorithm}
+    \list{institution}{1}{%
+      {Carnegie Mellon University, Robotics Institute}%
+    }
+    \field{type}{techreport}
+    \field{year}{1992}
+  \endentry
+
+  \entry{rawlings2017mpc}{book}{}
+    \name{author}{3}{}{%
+      {{hash=RJB}{%
+         family={Rawlings},
+         familyi={R\bibinitperiod},
+         given={James\bibnamedelima B.},
+         giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=MDQ}{%
+         family={Mayne},
+         familyi={M\bibinitperiod},
+         given={David\bibnamedelima Q.},
+         giveni={D\bibinitperiod\bibinitdelim Q\bibinitperiod},
+      }}%
+      {{hash=DM}{%
+         family={Diehl},
+         familyi={D\bibinitperiod},
+         given={Moritz},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Nob Hill Publishing}%
+    }
+    \strng{namehash}{RJBMDQDM1}
+    \strng{fullhash}{RJBMDQDM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{edition}{2}
+    \field{title}{Model Predictive Control: Theory, Computation, and Design}
+    \field{year}{2017}
+  \endentry
+
+  \entry{choi2021simulation}{article}{}
+    \name{author}{17}{}{%
+      {{hash=CH}{%
+         family={Choi},
+         familyi={C\bibinitperiod},
+         given={HeeSun},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=CC}{%
+         family={Crump},
+         familyi={C\bibinitperiod},
+         given={Cindy},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=DC}{%
+         family={Duriez},
+         familyi={D\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=EA}{%
+         family={Elmquist},
+         familyi={E\bibinitperiod},
+         given={Asher},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=HG}{%
+         family={Hager},
+         familyi={H\bibinitperiod},
+         given={Gregory},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=HD}{%
+         family={Han},
+         familyi={H\bibinitperiod},
+         given={David},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=HF}{%
+         family={Hearl},
+         familyi={H\bibinitperiod},
+         given={Frank},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=HJ}{%
+         family={Hodgins},
+         familyi={H\bibinitperiod},
+         given={Jessica},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=JA}{%
+         family={Jain},
+         familyi={J\bibinitperiod},
+         given={Abhinandan},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=LF}{%
+         family={Leve},
+         familyi={L\bibinitperiod},
+         given={Frederick},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=LC}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Chen},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=MF}{%
+         family={Meier},
+         familyi={M\bibinitperiod},
+         given={Franziska},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=ND}{%
+         family={Negrut},
+         familyi={N\bibinitperiod},
+         given={Dan},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=RL}{%
+         family={Righetti},
+         familyi={R\bibinitperiod},
+         given={Ludovic},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=RA}{%
+         family={Rodriguez},
+         familyi={R\bibinitperiod},
+         given={Alberto},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=TJ}{%
+         family={Tan},
+         familyi={T\bibinitperiod},
+         given={Jie},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=TJ}{%
+         family={Trinkle},
+         familyi={T\bibinitperiod},
+         given={Jeff},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CH+1}
+    \strng{fullhash}{CHCCDCEAHGHDHFHJJALFLCMFNDRLRATJTJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1073/pnas.1907856118
+    \endverb
+    \field{number}{1}
+    \field{pages}{e1907856118}
+    \field{title}{On the use of simulation in robotics: Opportunities,
+  challenges, and suggestions for moving forward}
+    \field{volume}{118}
+    \field{journaltitle}{Proceedings of the National Academy of Sciences}
+    \field{year}{2021}
+  \endentry
+
+  \entry{epicue5doc}{online}{}
+    \name{author}{1}{}{%
+      {{hash=E}{%
+         family={{Epic Games}},
+         familyi={E\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Epic Developer Community}%
+    }
+    \strng{namehash}{E2}
+    \strng{fullhash}{E2}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Unreal Engine 5 Documentation}
+    \verb{url}
+    \verb https://dev.epicgames.com/documentation/en-us/unreal-engine
+    \endverb
+  \endentry
+
+  \entry{jakobi1995noise}{inproceedings}{}
+    \name{author}{3}{}{%
+      {{hash=JN}{%
+         family={Jakobi},
+         familyi={J\bibinitperiod},
+         given={Nick},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=HP}{%
+         family={Husbands},
+         familyi={H\bibinitperiod},
+         given={Phil},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=HI}{%
+         family={Harvey},
+         familyi={H\bibinitperiod},
+         given={Inman},
+         giveni={I\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer}%
+    }
+    \strng{namehash}{JNHPHI1}
+    \strng{fullhash}{JNHPHI1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Artificial Life (ECAL 1995)}
+    \verb{doi}
+    \verb 10.1007/3-540-59496-5_337
+    \endverb
+    \field{pages}{704\bibrangedash 720}
+    \field{series}{Lecture Notes in Computer Science}
+    \field{title}{Noise and the reality gap: The use of simulation in
+  evolutionary robotics}
+    \field{volume}{929}
+    \field{year}{1995}
+  \endentry
+
+  \entry{tobin2017domain}{inproceedings}{}
+    \name{author}{6}{}{%
+      {{hash=TJ}{%
+         family={Tobin},
+         familyi={T\bibinitperiod},
+         given={Josh},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=FR}{%
+         family={Fong},
+         familyi={F\bibinitperiod},
+         given={Rachel},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=RA}{%
+         family={Ray},
+         familyi={R\bibinitperiod},
+         given={Alex},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Schneider},
+         familyi={S\bibinitperiod},
+         given={Jonas},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=ZW}{%
+         family={Zaremba},
+         familyi={Z\bibinitperiod},
+         given={Wojciech},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=AP}{%
+         family={Abbeel},
+         familyi={A\bibinitperiod},
+         given={Pieter},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{TJ+1}
+    \strng{fullhash}{TJFRRASJZWAP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{2017 IEEE/RSJ International Conference on Intelligent
+  Robots and Systems (IROS)}
+    \verb{doi}
+    \verb 10.1109/IROS.2017.8202133
+    \endverb
+    \field{pages}{23\bibrangedash 30}
+    \field{title}{Domain Randomization for Transferring Deep Neural Networks
+  from Simulation to the Real World}
+    \field{year}{2017}
+  \endentry
+
+  \entry{gillespie1992vehicle}{book}{}
+    \name{author}{1}{}{%
+      {{hash=GTD}{%
+         family={Gillespie},
+         familyi={G\bibinitperiod},
+         given={Thomas\bibnamedelima D.},
+         giveni={T\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Society of Automotive Engineers}%
+    }
+    \strng{namehash}{GTD1}
+    \strng{fullhash}{GTD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Fundamentals of Vehicle Dynamics}
+    \field{year}{1992}
+  \endentry
+
+  \entry{budynas2015shigley}{book}{}
+    \name{author}{2}{}{%
+      {{hash=BRG}{%
+         family={Budynas},
+         familyi={B\bibinitperiod},
+         given={Richard\bibnamedelima G.},
+         giveni={R\bibinitperiod\bibinitdelim G\bibinitperiod},
+      }}%
+      {{hash=NJK}{%
+         family={Nisbett},
+         familyi={N\bibinitperiod},
+         given={J.\bibnamedelima Keith},
+         giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {McGraw-Hill}%
+    }
+    \strng{namehash}{BRGNJK1}
+    \strng{fullhash}{BRGNJK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{edition}{10}
+    \field{title}{Shigley's Mechanical Engineering Design}
+    \field{year}{2015}
+  \endentry
+
+  \entry{beretta2015catalog}{manual}{}
+    \name{author}{1}{}{%
+      {{hash=B}{%
+         family={{Beretta}},
+         familyi={B\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Beretta}%
+    }
+    \strng{namehash}{B1}
+    \strng{fullhash}{B1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{note}{1301 Tactical, peso medio 6,7 lb}
+    \field{title}{2015 Product Guide}
+    \verb{url}
+    \verb http://www.beretta.com.ua/catalogues/Beretta_ProductGuide_Catalog(201
+    \verb 5).pdf
+    \endverb
+    \field{year}{2015}
+  \endentry
+
+  \entry{ley27565fondef}{online}{}
+    \name{author}{1}{}{%
+      {{hash=R}{%
+         family={{Rep{\'u}blica Argentina}},
+         familyi={R\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Bolet{\'i}n Oficial de la Rep{\'u}blica Argentina}%
+    }
+    \strng{namehash}{R1}
+    \strng{fullhash}{R1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Ley 27.565: Fondo Nacional de la Defensa ({FONDEF})}
+    \verb{url}
+    \verb https://www.boletinoficial.gob.ar/detalleAviso/primera/235602/2020100
+    \verb 1
+    \endverb
+    \field{day}{01}
+    \field{month}{10}
+    \field{year}{2020}
+  \endentry
+
+  \entry{mindef_fondef}{online}{}
+    \name{author}{1}{}{%
+      {{hash=M}{%
+         family={{Ministerio de Defensa de la Naci{\'o}n}},
+         familyi={M\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Argentina.gob.ar}%
+    }
+    \strng{namehash}{M1}
+    \strng{fullhash}{M1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Fondo Nacional de la Defensa ({FONDEF})}
+    \verb{url}
+    \verb https://www.argentina.gob.ar/defensa/fondo-nacional-de-la-defensa-fon
+    \verb def
+    \endverb
+  \endentry
+
+  \entry{decreto21_2025}{online}{}
+    \name{author}{1}{}{%
+      {{hash=R}{%
+         family={{Rep{\'u}blica Argentina}},
+         familyi={R\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Bolet{\'i}n Oficial de la Rep{\'u}blica Argentina}%
+    }
+    \strng{namehash}{R1}
+    \strng{fullhash}{R1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Decreto 21/2025}
+    \verb{url}
+    \verb https://www.boletinoficial.gob.ar/detalleAviso/primera/319500/2025011
+    \verb 3
+    \endverb
+    \field{day}{13}
+    \field{month}{01}
+    \field{year}{2025}
+  \endentry
+
+  \entry{comprar}{online}{}
+    \name{author}{1}{}{%
+      {{hash=O}{%
+         family={{Oficina Nacional de Contrataciones}},
+         familyi={O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{O1}
+    \strng{fullhash}{O1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{{COMPR.AR}: Portal de Compras P{\'u}blicas de la
+  Rep{\'u}blica Argentina}
+    \verb{url}
+    \verb https://comprar.gob.ar/
+    \endverb
+  \endentry
+
+  \entry{ejercito2025antidron}{online}{}
+    \name{author}{1}{}{%
+      {{hash=E}{%
+         family={{Ej{\'e}rcito Argentino}},
+         familyi={E\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {Bolet{\'i}n Oficial de la Rep{\'u}blica Argentina}%
+    }
+    \strng{namehash}{E1}
+    \strng{fullhash}{E1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Licitaci{\'o}n P{\'u}blica 0943/2025: adquisici{\'o}n de un
+  sistema integral antidr{\'o}n transportable}
+    \verb{url}
+    \verb https://www.boletinoficial.gob.ar/detalleAviso/tercera/2403220/202511
+    \verb 03
+    \endverb
+    \field{day}{03}
+    \field{month}{11}
+    \field{year}{2025}
+  \endentry
+
+  \entry{gamma1994design}{book}{}
+    \name{author}{4}{}{%
+      {{hash=GE}{%
+         family={Gamma},
+         familyi={G\bibinitperiod},
+         given={Erich},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=HR}{%
+         family={Helm},
+         familyi={H\bibinitperiod},
+         given={Richard},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=JR}{%
+         family={Johnson},
+         familyi={J\bibinitperiod},
+         given={Ralph},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=VJ}{%
+         family={Vlissides},
+         familyi={V\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Addison-Wesley}%
+    }
+    \strng{namehash}{GE+1}
+    \strng{fullhash}{GEHRJRVJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Design Patterns: Elements of Reusable Object-Oriented
+  Software}
+    \field{year}{1994}
+  \endentry
+
+  \entry{eugster2003many}{article}{}
+    \name{author}{4}{}{%
+      {{hash=EPT}{%
+         family={Eugster},
+         familyi={E\bibinitperiod},
+         given={Patrick\bibnamedelima Th.},
+         giveni={P\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=FPA}{%
+         family={Felber},
+         familyi={F\bibinitperiod},
+         given={Pascal\bibnamedelima A.},
+         giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=GR}{%
+         family={Guerraoui},
+         familyi={G\bibinitperiod},
+         given={Rachid},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=KAM}{%
+         family={Kermarrec},
+         familyi={K\bibinitperiod},
+         given={Anne-Marie},
+         giveni={A\bibinithyphendelim M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{EPT+1}
+    \strng{fullhash}{EPTFPAGRKAM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1145/857076.857078
+    \endverb
+    \field{number}{2}
+    \field{pages}{114\bibrangedash 131}
+    \field{title}{The many faces of publish/subscribe}
+    \field{volume}{35}
+    \field{journaltitle}{ACM Computing Surveys}
+    \field{year}{2003}
+  \endentry
+
+  \entry{peterson1961cyclic}{article}{}
+    \name{author}{2}{}{%
+      {{hash=PWW}{%
+         family={Peterson},
+         familyi={P\bibinitperiod},
+         given={W.\bibnamedelima W.},
+         giveni={W\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+      {{hash=BDT}{%
+         family={Brown},
+         familyi={B\bibinitperiod},
+         given={D.\bibnamedelima T.},
+         giveni={D\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{PWWBDT1}
+    \strng{fullhash}{PWWBDT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \verb{doi}
+    \verb 10.1109/JRPROC.1961.287814
+    \endverb
+    \field{number}{1}
+    \field{pages}{228\bibrangedash 235}
+    \field{title}{Cyclic Codes for Error Detection}
+    \field{volume}{49}
+    \field{journaltitle}{Proceedings of the IRE}
+    \field{year}{1961}
+  \endentry
+
+  \entry{welch1995kalman}{report}{}
+    \name{author}{2}{}{%
+      {{hash=WG}{%
+         family={Welch},
+         familyi={W\bibinitperiod},
+         given={Greg},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=BG}{%
+         family={Bishop},
+         familyi={B\bibinitperiod},
+         given={Gary},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WGBG1}
+    \strng{fullhash}{WGBG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{TR 95-041}
+    \field{title}{An Introduction to the {Kalman} Filter}
+    \list{institution}{1}{%
+      {University of North Carolina at Chapel Hill}%
+    }
+    \field{type}{techreport}
+    \field{year}{1995}
+  \endentry
+
+  \entry{gelb1974applied}{book}{}
+    \name{author}{5}{}{%
+      {{hash=GA}{%
+         family={Gelb},
+         familyi={G\bibinitperiod},
+         given={Arthur},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=KJF}{%
+         family={Kasper},
+         familyi={K\bibinitperiod},
+         given={Joseph\bibnamedelima F.},
+         giveni={J\bibinitperiod\bibinitdelim F\bibinitperiod},
+      }}%
+      {{hash=NRA}{%
+         family={Nash},
+         familyi={N\bibinitperiod},
+         given={Raymond\bibnamedelima A.},
+         giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=PCF}{%
+         family={Price},
+         familyi={P\bibinitperiod},
+         given={Charles\bibnamedelima F.},
+         giveni={C\bibinitperiod\bibinitdelim F\bibinitperiod},
+      }}%
+      {{hash=SAA}{%
+         family={Sutherland},
+         familyi={S\bibinitperiod},
+         given={Arthur\bibnamedelima A.},
+         giveni={A\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {MIT Press}%
+    }
+    \strng{namehash}{GA+1}
+    \strng{fullhash}{GAKJFNRAPCFSAA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Applied Optimal Estimation}
+    \field{year}{1974}
+  \endentry
+
+  \entry{higgins1975complementary}{article}{}
+    \name{author}{1}{}{%
+      {{hash=HWT}{%
+         family={Higgins},
+         familyi={H\bibinitperiod},
+         given={Walter\bibnamedelima T.},
+         giveni={W\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HWT1}
+    \strng{fullhash}{HWT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{3}
+    \field{pages}{321\bibrangedash 325}
+    \field{title}{A Comparison of Complementary and {Kalman} Filtering}
+    \field{volume}{AES-11}
+    \field{journaltitle}{IEEE Transactions on Aerospace and Electronic Systems}
+    \field{year}{1975}
+  \endentry
+
+  \entry{groves2013gnss}{book}{}
+    \name{author}{1}{}{%
+      {{hash=GPD}{%
+         family={Groves},
+         familyi={G\bibinitperiod},
+         given={Paul\bibnamedelima D.},
+         giveni={P\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Artech House}%
+    }
+    \strng{namehash}{GPD1}
+    \strng{fullhash}{GPD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{edition}{2}
+    \field{title}{Principles of {GNSS}, Inertial, and Multisensor Integrated
+  Navigation Systems}
+    \field{year}{2013}
+  \endentry
+
+  \entry{farrell2008aided}{book}{}
+    \name{author}{1}{}{%
+      {{hash=FJA}{%
+         family={Farrell},
+         familyi={F\bibinitperiod},
+         given={Jay\bibnamedelima A.},
+         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {McGraw-Hill}%
+    }
+    \strng{namehash}{FJA1}
+    \strng{fullhash}{FJA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Aided Navigation: {GPS} with High Rate Sensors}
+    \field{year}{2008}
+  \endentry
+
+  \entry{barshalom2001estimation}{book}{}
+    \name{author}{3}{}{%
+      {{hash=BSY}{%
+         family={Bar-Shalom},
+         familyi={B\bibinithyphendelim S\bibinitperiod},
+         given={Yaakov},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LXR}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={X.\bibnamedelima Rong},
+         giveni={X\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=KT}{%
+         family={Kirubarajan},
+         familyi={K\bibinitperiod},
+         given={Thiagalingam},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wiley}%
+    }
+    \strng{namehash}{BSYLXRKT1}
+    \strng{fullhash}{BSYLXRKT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Estimation with Applications to Tracking and Navigation}
+    \field{year}{2001}
+  \endentry
+\enddatalist
+\endinput

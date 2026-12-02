@@ -26,7 +26,10 @@ Antes de cambios grandes, leer `.cursor/CONTEXT.md`.
 - **Memoria** (lo que el lector lee): presente, impersonal. *"En este capítulo se presentan..."*
 - **Proyecto** (lo que se hizo): pasado, impersonal. *"Se implementó el módulo de navegación..."*
 - Español académico. Itálicas para extranjerismos (`\textit{tracking}`).
-- Evitar `\textbf` en párrafos corridos. En listas de objetivos/pruebas, `\textbf{Título:}` es aceptable.
+- Sin `\textbf` en párrafos ni en itemizados (pedido del tutor). Solo en encabezados de tablas.
+- Acrónimos: primero las palabras y luego el acrónimo entre paréntesis; si están en inglés, en itálica. Ej.: `\textit{You Only Look Once} (YOLO)`, `redes neuronales convolucionales, del inglés \textit{Convolutional Neural Networks} (CNN)`. Nunca "por sus siglas en inglés".
+- Títulos con mayúscula solo en la primera palabra y nombres propios.
+- No usar "trackeo"/"trackear": usar "seguimiento" o \textit{tracking}.
 
 ## LaTeX
 

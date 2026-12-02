@@ -1,5 +1,6 @@
 \section{Chasis}
-Para facilitar la fabricación se opto por un chasis impreso en 3D para la POC.
+\label{sec:chasis}
+Para facilitar la fabricación se optó por un chasis impreso en 3D para la prueba de concepto, del inglés \textit{Proof of Concept} (POC).
 
 Durante el proceso de diseño se tuvieron en cuenta las particularidades del proceso de impresión y los limites de volumen de las impresoras disponibles.
 
@@ -8,19 +9,19 @@ Con el objetivo de utilizar solo dos motores y mantener el movimiento solidario 
 El diseño del chasis del robot se puede subdividir en secciones básicas que se unen entre si:
 
 \begin{itemize}
-    \item \textbf{Ejes:} Soportan el peso del robot y transmiten la energía a las ruedas.
+    \item Ejes: Soportan el peso del robot y transmiten la energía a las ruedas.
 
-    \item \textbf{Largueros del chasis:} Proporcionan rigidez y junto con los ejes forman las unidades básicas de tracción del robot.
+    \item Largueros del chasis: Proporcionan rigidez y junto con los ejes forman las unidades básicas de tracción del robot.
 
-    \item \textbf{Pisos:} Terminan de conformar la base y proporcionan el lugar para almacenar baterías y la electrónica.
+    \item Pisos: Terminan de conformar la base y proporcionan el lugar para almacenar baterías y la electrónica.
 
-    \item \textbf{Coraza superior:} Da soporte a los componentes externos y la torreta. 
+    \item Coraza superior: Da soporte a los componentes externos y la torreta. 
 
-    \item \textbf{Torreta:} Da soporte y permite apuntar el arma, telémetro y la cámara principal. 
+    \item Torreta: Da soporte y permite apuntar el arma, telémetro y la cámara principal. 
 
 \end{itemize}
 
-\subsection{Análisis de Implementación}
+\subsection{Análisis de implementación}
 
 A continuación, se presenta un análisis detallado de las secciones básicas del chasis del robot y su implementación
 
@@ -31,13 +32,13 @@ Los ejes tienen que soportar el peso del robot y al mismo tiempo transmitir la r
 
 La estructura se compone de un eje central de metal, con los alojamientos para los dos rulemanes de apoyo, el piñón y el plato que sostiene la llanta, el cual tiene una chaveta para evitar que gire.
 
-Los motores de tracción se fijan a los ejes con prisioneros que traban en el biselado de los ejes de los motores.
+Los motores de tracción se fijan a los ejes con prisioneros que traban en el biselado de los ejes de los motores. La Figura~\ref{fig:eje_corte} muestra un corte del eje con sus componentes.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{Figures/eje_corte.png}
-\label{fig:eje}
-\caption{Corte del eje}
+\caption{Corte del eje.}
+\label{fig:eje_corte}
 \end{figure}
 
 \subsubsection{Largueros del chasis}
@@ -46,66 +47,66 @@ Los encargados de dar soporte a los ejes y mantener las cadenas de transmisión 
 
 Se componen de 7 secciones, de las cuales 6 son la estructura del larguero y una ultima el soporte para el motor de tracción. En caso de cambiar a un esquema de 4 motores de tracción solamente es necesario agregar una placa de soporte extra delante ya que el diseño es simétrico.
 
-Estas piezas deben ser ensambladas alrededor de los ejes de tracción ya que también limitan el movimiento axial de los rulemanes.
+Estas piezas deben ser ensambladas alrededor de los ejes de tracción ya que también limitan el movimiento axial de los rulemanes. La Figura~\ref{fig:larguero} muestra el diseño de los largueros.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{Figures/larguero.png}
-\label{fig:base}
-\caption{Largueros del chasis}
+\caption{Largueros del chasis.}
+\label{fig:larguero}
 \end{figure}
 
 \subsubsection{Pisos}
 
-Los pisos se agregan a los largueros para terminar de conformar la estructura de la plataforma, la cual esta diseñada por secciones imprimibles que luego se unen entre si con varillas transversales para dar rigidez y fuerza al conjunto.
+Los pisos se agregan a los largueros para terminar de conformar la estructura de la plataforma, la cual esta diseñada por secciones imprimibles que luego se unen entre si con varillas transversales para dar rigidez y fuerza al conjunto. La base resultante se observa en la Figura~\ref{fig:base_sola}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{Figures/base_sola.png}
-\label{fig:base}
-\caption{Base del robot}
+\caption{Base del robot.}
+\label{fig:base_sola}
 \end{figure}
 
 \subsubsection{Coraza superior}
 
 La coraza superior se diseño con forma de caparazón angulado, con una apertura para el sensor LIDAR y una plataforma para llevar la PC (que para simplificar las pruebas se dejo afuera del prototipo).
 
-En el diseño de la coraza también se busco solucionar la limitación en el volumen de impresión por lo que se diseño una estructura con piezas que se intercalan para obtener rigidez, lo cual es esencial ya que la coraza da soporte a la torreta principal.
+En el diseño de la coraza también se busco solucionar la limitación en el volumen de impresión por lo que se diseño una estructura con piezas que se intercalan para obtener rigidez, lo cual es esencial ya que la coraza da soporte a la torreta principal. La Figura~\ref{fig:coraza} muestra el diseño de la coraza superior.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{Figures/coraza sola.png}
-\label{fig:base}
-\caption{Coraza superior}
+\caption{Coraza superior.}
+\label{fig:coraza}
 \end{figure}
 
 \subsubsection{Torreta}
 
 La torreta se compone de una plataforma giratoria para el eje X que se conecta al motor con una correa y sobre esta plataforma se monto el soporte del motor y el arma con la articulación del eje Y.
 
-El arma se agarra de un aplique fijo en su riel, en posición invertida.
+El arma se agarra de un aplique fijo en su riel, en posición invertida. La Figura~\ref{fig:robot_corte} presenta un corte lateral del robot en el que se aprecia la disposición de la torreta.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{Figures/corte robot.png}
-\label{fig:robot}
-\caption{Corte lateral del robot}
+\caption{Corte lateral del robot.}
+\label{fig:robot_corte}
 \end{figure}
 
 \subsubsection{Ensamblaje completo}
 
-Las partes superior e inferior de la coraza se ensamblan con 4 encastres triangulares, lo cuales adicionalmente se aseguran con 4 tornillos y se conforma entonces la estructura completa del chasis del prototipo.
+Las partes superior e inferior de la coraza se ensamblan con 4 encastres triangulares, lo cuales adicionalmente se aseguran con 4 tornillos y se conforma entonces la estructura completa del chasis del prototipo, que se muestra en la Figura~\ref{fig:robot_completo}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{Figures/robot_completo.png}
-\label{fig:robot}
-\caption{Robot completo}
+\caption{Robot completo.}
+\label{fig:robot_completo}
 \end{figure}
 
 Para reducir tiempos y costos de prototipado se simularon por computadora las interacciones entre las piezas y la funcionalidad del prototipo lo que permitió que todas las partes funcionaran correctamente juntas antes de comenzar la impresión.
 
-\subsection{Conclusiones del Análisis de Implementación}
+\subsection{Conclusiones del análisis de implementación}
 
 El diseño del chasis se centro en los objetivos planteados para esta POC, se priorizo la facilidad de fabricación mediante impresión 3D y aseguro la modularidad y funcionalidad mecánica necesarias para el desplazamiento y operación del robot.
 

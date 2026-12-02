@@ -1,0 +1,134 @@
+\subsection{Respuesta del lazo de seguimiento visual de la torreta}
+\label{sec:prueba_seguimiento_torreta}
+
+\subsubsection{Descripción de la prueba}
+
+Esta prueba caracteriza la respuesta del lazo de seguimiento visual de la torreta en sus dos ejes (\textit{pitch} y \textit{yaw}) ante la adquisición de un blanco y ante el cambio de objetivo. Se ubicaron dos blancos a $7\ \text{m}$ del robot, separados $3\ \text{m}$ en sentido horizontal para el ensayo de \textit{yaw} y $2\ \text{m}$ en sentido vertical para el ensayo de \textit{pitch}. La torreta parte orientada hacia el punto medio entre ambos blancos, adquiere uno de ellos y, al ocultarse el blanco activo, el sistema de seguimiento debe reorientarse hacia el blanco restante. Durante todo el ensayo el chasis permanece detenido.
+
+El prototipo no dispone de \textit{encoders} en los ejes de la torreta, por lo que la posición angular no se midió de forma directa. La magnitud registrada es el comando de velocidad que la PC envía al microcontrolador en cada trama de tipo \texttt{data} (Sección~\ref{sec:interfaz_control}), cuyo byte de cada eje toma valores entre 0 y 255 con neutro en 128. A partir de ese byte se define el comando normalizado $u = \text{byte}/127{,}5 - 1 \in [-1, 1]$, donde $|u| = 1$ corresponde a la saturación del comando. El ángulo entre blancos se calcula por geometría y se utiliza para escalar el comando a unidades angulares. Con ambos blancos a una distancia $R$ del robot y separados una distancia $d$, el ángulo entre ellos resulta
+
+\begin{equation}
+\Delta\theta = \arccos\left(\frac{2R^{2}-d^{2}}{2R^{2}}\right),
+\label{eq:delta_theta_blancos}
+\end{equation}
+
+lo que da $\Delta\theta = 24{,}75^\circ$ para \textit{yaw} ($R = 7\ \text{m}$, $d = 3\ \text{m}$) y $\Delta\theta = 16{,}43^\circ$ para \textit{pitch} ($R = 7\ \text{m}$, $d = 2\ \text{m}$). La Figura~\ref{fig:prueba_torreta_geometria} muestra ambas configuraciones.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_torreta_geometria.png}
+\caption{Geometría de los ensayos de seguimiento visual de la torreta: blancos a $7\ \text{m}$ del robot, separados $3\ \text{m}$ en \textit{yaw} (vista en planta) y $2\ \text{m}$ en \textit{pitch} (vista en alzado).}
+\label{fig:prueba_torreta_geometria}
+\end{figure}
+
+Para cada evento de movimiento se asigna el ángulo $\Delta\theta$ completo a los cambios de objetivo y $\Delta\theta/2$ a la adquisición inicial, dado que la torreta parte orientada al punto medio. La escala de cada eje se obtiene como $k = \Delta\theta / \int |u|\,dt$ sobre el evento, de modo que la velocidad angular equivalente es $\omega(t) = k\,u(t)$ y el ángulo reconstruido $\theta(t)$ resulta de integrar $\omega$.
+
+\paragraph{Objetivos mínimos}
+\begin{itemize}
+    \item Verificar que la torreta adquiere el blanco y que el comando de velocidad converge a la banda de reposo.
+    \item Verificar que, al ocultarse el blanco activo, la torreta se reorienta hacia el blanco restante.
+    \item Caracterizar el tiempo de establecimiento y la velocidad angular equivalente en cada eje.
+\end{itemize}
+
+\subsubsection{Criterios de aprobación}
+
+La Tabla~\ref{tab:criterios_prueba_seguimiento_torreta} resume los criterios evaluados. Se considera que un evento comienza cuando el byte del eje se aparta al menos 25 cuentas del neutro, y el tiempo de establecimiento $t_{s,5\%}$ se mide hasta que el comando permanece dentro de la banda de $\pm 6$ cuentas (5\%) durante $0{,}3\ \text{s}$. Este tiempo corresponde al comando y actúa como indicador del error visual; no es un tiempo de establecimiento mecánico medido sobre el eje. El tiempo de establecimiento y las velocidades angulares equivalentes se informan como métricas de caracterización, sin umbral de aprobación asociado.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{8.8cm} p{4.1cm}}
+\toprule
+\textbf{Métrica} & \textbf{Criterio de aprobación} \\
+\midrule
+Convergencia del comando a la banda de $\pm 5\%$ tras cada evento & En todos los eventos \\
+Cambio de objetivo al ocultar el blanco activo & Reorientación hacia el blanco restante y nueva convergencia \\
+\bottomrule
+\end{tabular}
+\caption{Criterios de aprobación de la prueba de seguimiento visual de la torreta.}
+\label{tab:criterios_prueba_seguimiento_torreta}
+\end{table}
+
+\subsubsection{Procedimiento de ejecución}
+
+\begin{enumerate}
+    \item Ubicar el prototipo con el chasis detenido (comandos de tracción en neutro) y dos blancos a $7\ \text{m}$ de distancia.
+    \item Separar los blancos $3\ \text{m}$ en horizontal para el ensayo de \textit{yaw} y $2\ \text{m}$ en vertical para el ensayo de \textit{pitch}.
+    \item Orientar la torreta hacia el punto medio entre ambos blancos y habilitar el seguimiento.
+    \item Esperar la adquisición del primer blanco y la estabilización del comando.
+    \item Ocultar el blanco activo y registrar la reorientación hacia el blanco restante; repetir el ocultamiento alternando blancos.
+    \item Registrar las tramas enviadas por el enlace UART durante todo el ensayo. Los registros utilizados corresponden al 15 de noviembre de 2026, sesiones de las 18:46 (\textit{yaw}) y de las 19:02 (\textit{pitch}).
+    \item Detectar los eventos de movimiento, calcular $t_{s,5\%}$ y reconstruir $\omega(t)$ y $\theta(t)$ con la escala geométrica de cada eje.
+\end{enumerate}
+
+\subsubsection{Resultados}
+
+La Tabla~\ref{tab:resultados_prueba_seguimiento_torreta} presenta el veredicto de cumplimiento para cada criterio, y la Tabla~\ref{tab:eventos_prueba_seguimiento_torreta} detalla las métricas de caracterización de cada evento.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{8.8cm} p{2.2cm} p{2.8cm}}
+\toprule
+\textbf{Métrica} & \textbf{Resultado} & \textbf{Cumple} \\
+\midrule
+Convergencia del comando a la banda de $\pm 5\%$ en \textit{pitch} & 3/3 eventos & Sí \\
+Convergencia del comando a la banda de $\pm 5\%$ en \textit{yaw} & 1/1 eventos & Sí \\
+Cambio de objetivo al ocultar el blanco activo en \textit{pitch} & 2/2 eventos & Sí \\
+Cambio de objetivo al ocultar el blanco activo en \textit{yaw} & No registrado & No evaluado \\
+\bottomrule
+\end{tabular}
+\caption{Resultados medidos de la prueba de seguimiento visual de la torreta.}
+\label{tab:resultados_prueba_seguimiento_torreta}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l l l c c c c}
+\toprule
+\textbf{Eje} & \textbf{Evento} & \textbf{Tipo} & \textbf{$\Delta\theta$ [deg]} & \textbf{$t_{s,5\%}$ [s]} & \textbf{$\bar{\omega}$ [deg/s]} & \textbf{$\omega_{\text{pico}}$ [deg/s]} \\
+\midrule
+\textit{Pitch} & E1 & Adquisición & 8,21 & 2,37 & 3,47 & 7,4 \\
+\textit{Pitch} & E2 & Cambio de objetivo & 16,43 & 3,86 & 4,26 & 7,0 \\
+\textit{Pitch} & E3 & Cambio de objetivo & 16,43 & 3,10 & 5,30 & 7,7 \\
+\textit{Yaw} & E1 & Adquisición & 12,37 & 1,07 & 11,6 & 27,3 \\
+\bottomrule
+\end{tabular}
+\caption{Métricas por evento de la prueba de seguimiento visual de la torreta. $\bar{\omega} = \Delta\theta / t_{s,5\%}$ es la velocidad media equivalente para cubrir el salto angular.}
+\label{tab:eventos_prueba_seguimiento_torreta}
+\end{table}
+
+En el ensayo de \textit{pitch}, de $29{,}85\ \text{s}$ de duración, se identificaron tres eventos (Figuras~\ref{fig:prueba_torreta_pitch_comando} y~\ref{fig:prueba_torreta_pitch_angular}). El primero corresponde a la adquisición inicial, que cubre $8{,}21^\circ$ en $2{,}37\ \text{s}$. Los eventos E2 y E3 corresponden a los cambios de objetivo provocados al ocultar el blanco activo: cada uno cubre $16{,}43^\circ$, con tiempos de establecimiento de $3{,}86\ \text{s}$ y $3{,}10\ \text{s}$, lo que equivale a una velocidad media de entre $4{,}3$ y $5{,}3\ \text{deg/s}$ (en promedio, $3{,}48\ \text{s}$ y $4{,}7\ \text{deg/s}$). Los cambios de objetivo se produjeron a $13{,}85\ \text{s}$ y $9{,}70\ \text{s}$ del evento anterior. Durante los tramos saturados el comando alcanza $|u| = 1$, que con la escala de este eje ($k = 7{,}38\ \text{deg/s}$) equivale a aproximadamente $\pm 7{,}4\ \text{deg/s}$, y vuelve al neutro a medida que el blanco se centra en la imagen. La relación entre $\int |u|\,dt$ de la adquisición y la de un cambio de objetivo es de aproximadamente $0{,}48$, coherente con la hipótesis de que la adquisición parte del punto medio y recorre la mitad del ángulo entre blancos. El pulso breve observado al inicio de E2 (cerca de $t = 14\ \text{s}$) se extiende por uno o dos cuadros y no corresponde a un sobrepico mecánico. En E1 y E3 el comando no ingresa a la banda de $\pm 2\%$ por un residual de $3{,}9$ y $4{,}8$ cuentas durante el seguimiento estabilizado, aunque permanece dentro de la banda de $\pm 5\%$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_torreta_pitch_comando.png}
+\caption{Comando de velocidad de \textit{pitch} y su equivalencia en deg/s. E1: adquisición desde el punto medio ($8{,}21^\circ$, $t_{s,5\%} = 2{,}37\ \text{s}$). E2 y E3: cambios de objetivo al ocultar el blanco ($16{,}43^\circ$, $t_{s,5\%} = 3{,}86\ \text{s}$ y $3{,}10\ \text{s}$). El tope del comando es de aproximadamente $7{,}4\ \text{deg/s}$.}
+\label{fig:prueba_torreta_pitch_comando}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_torreta_pitch_angular.png}
+\caption{Velocidad angular y ángulo reconstruidos en \textit{pitch} a partir del comando, escalados con la geometría del ensayo ($k = 7{,}38\ \text{deg/s}$, $\Delta\theta = 16{,}43^\circ$): punto medio, primer blanco ($-8{,}2^\circ$), segundo blanco ($+8{,}2^\circ$) y regreso hacia el primero.}
+\label{fig:prueba_torreta_pitch_angular}
+\end{figure}
+
+En el ensayo de \textit{yaw}, de $14{,}94\ \text{s}$ de duración, se registró un único evento correspondiente a la adquisición inicial (Figuras~\ref{fig:prueba_torreta_yaw_comando} y~\ref{fig:prueba_torreta_yaw_angular}). Bajo la misma hipótesis de partida desde el punto medio, la torreta cubrió $\Delta\theta/2 = 12{,}37^\circ$ en $1{,}07\ \text{s}$, con una velocidad media de $11{,}6\ \text{deg/s}$ y una velocidad pico equivalente de $27{,}3\ \text{deg/s}$. Luego del evento, el comando permaneció en seguimiento estabilizado durante unos $13{,}8\ \text{s}$ con un residual cercano a una cuenta. El registro no contiene un segundo desplazamiento hacia el otro blanco, por lo que el cambio de objetivo en este eje queda sin evaluar.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_torreta_yaw_comando.png}
+\caption{Comando de velocidad de \textit{yaw} y su equivalencia en deg/s ($k = 27{,}3\ \text{deg/s}$). Adquisición inicial de $12{,}37^\circ$ en $t_{s,5\%} = 1{,}07\ \text{s}$ ($\bar{\omega} = 11{,}6\ \text{deg/s}$).}
+\label{fig:prueba_torreta_yaw_comando}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_torreta_yaw_angular.png}
+\caption{Velocidad angular y ángulo reconstruidos en \textit{yaw}, bajo la hipótesis de partida desde el punto medio entre blancos ($\Delta\theta/2 = 12{,}37^\circ$). No se observa cambio de objetivo en el registro.}
+\label{fig:prueba_torreta_yaw_angular}
+\end{figure}
+
+Los valores angulares de esta prueba dependen de dos hipótesis: que la velocidad del eje es proporcional al comando y que la adquisición inicial parte del punto medio entre blancos. La incertidumbre geométrica es menor: considerar los blancos sobre un plano a $7\ \text{m}$ en lugar de ambos a $7\ \text{m}$ del robot modifica $\Delta\theta$ en menos de $0{,}6^\circ$ (alrededor del $2\%$). Las velocidades de aproximadamente $7{,}4\ \text{deg/s}$ en \textit{pitch} y $27\ \text{deg/s}$ en \textit{yaw} corresponden al tope del comando de seguimiento con la configuración del ensayo. El barrido a lazo abierto, sin detección, es el de la prueba cinemática (Tabla~\ref{tab:resultados_prueba_canon}).

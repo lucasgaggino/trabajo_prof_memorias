@@ -1,8 +1,11 @@
 \subsection{Planificación y seguimiento de trayectoria en simulación}
+\label{sec:prueba_path}
 
 \subsubsection{Descripción de la prueba}
 
-Esta prueba valida de forma aislada el módulo de planificación de trayectoria (algoritmo A*) y el controlador de seguimiento de camino (PID / Pure Pursuit). El robot debe completar un recorrido prolongado en un entorno con obstáculos estáticos, manteniendo fidelidad al camino planificado sin colisiones y dentro del tiempo de misión establecido. No se inyectan eventos dinámicos ni ruido de localización global.
+Esta prueba evalúa el planificador A* y el seguimiento de la trayectoria sobre la misma grilla de MissionA usada en la Sección~\ref{sec:prueba_slam}, con celda de $0{,}15\ \text{m}$ y con pose conocida. El camino no es un único A* hasta el punto final. Es la concatenación de tramos A* entre 16 puntos de paso (\textit{waypoints}) que recorren los tres recintos: pasillos, laberinto y círculos. El punto final queda en el interior del recinto de círculos. La ida y vuelta que se ve en el plano es el orden de esos puntos, no una pérdida de localización.
+
+El A* es de conectividad 8, con costo 1 en los ejes y $\sqrt{2}$ en diagonal, heurística euclídea y dilatación de los obstáculos en el radio del robot, $0{,}30\ \text{m}$ (dos celdas). El seguimiento es un modelo uniciclo con \textit{pure pursuit}, distancia de anticipación de $0{,}45\ \text{m}$, velocidad de $0{,}45\ \text{m/s}$, velocidad angular máxima de $1{,}2\ \text{rad/s}$ y lazo de control a $11\ \text{Hz}$.
 
 Tomando una longitud de robot de $L_r = 0{,}60\ \text{m}$, la distancia mínima de prueba queda definida como:
 \[
@@ -12,11 +15,13 @@ D_{\min} = 200 \cdot L_r = 120\ \text{m}
 \paragraph{Objetivos mínimos}
 \begin{itemize}
     \item Completar una trayectoria de al menos $120\ \text{m}$ sin colisiones con obstáculos estáticos.
-    \item Verificar que el controlador de seguimiento mantiene el robot dentro de la banda lateral admisible.
-    \item Evaluar la suavidad de la trayectoria ejecutada y la cantidad de replanificaciones generadas.
+    \item Mantener el seguimiento dentro de la banda lateral admisible.
+    \item Evaluar la suavidad de la trayectoria ejecutada y la cantidad de replanificaciones.
 \end{itemize}
 
 \subsubsection{Criterios de aprobación}
+
+La Tabla~\ref{tab:criterios_prueba_path_planning} resume las métricas evaluadas y el umbral de aprobación de cada una. El máximo lateral del corredor es el del tramo estrecho, distinto del máximo aislado de toda la serie.
 
 \begin{table}[H]
 \centering
@@ -41,17 +46,17 @@ Varianza de curvatura de la trayectoria ejecutada & $\leq 0{,}10\ \text{m}^{-2}$
 \subsubsection{Procedimiento de ejecución}
 
 \begin{enumerate}
-    \item Configurar escenario virtual con obstáculos estáticos, al menos un corredor estrecho y un tramo abierto para navegación prolongada.
-    \item Definir ruta de misión de al menos $120\ \text{m}$ con waypoints distribuidos en el entorno.
-    \item Inicializar el robot en estado \texttt{NAVIGATING} con planificación autónoma activa, localización exacta (sin ruido) y mapeo desactivado para aislar el módulo de control.
-    \item Activar registro de trayectoria de referencia, trayectoria ejecutada, tiempos de estado y eventos de colisión.
-    \item Al detectar obstáculo imprevisto, registrar si el planificador genera una nueva ruta y contabilizarla.
-    \item Calcular desviación lateral punto a punto entre trayectoria ejecutada y trayectoria planificada.
-    \item Calcular la curvatura de la trayectoria ejecutada y su varianza como indicador de suavidad.
-    \item Finalizar el ensayo al superar la distancia mínima o al producirse una colisión.
+    \item Tomar la grilla de MissionA a $0{,}15\ \text{m}$, con los obstáculos dilatados $0{,}30\ \text{m}$.
+    \item Definir la cadena de 16 \textit{waypoints} y planificar con A* solo el tramo entre cada punto y el siguiente.
+    \item Seguir cada tramo con \textit{pure pursuit} a $0{,}45\ \text{m/s}$ y pose conocida.
+    \item Insertar un obstáculo sintético para forzar una replanificación y contabilizar las que ocurran.
+    \item Registrar la trayectoria planificada, la ejecutada, las colisiones, el error lateral y la curvatura.
+    \item Cerrar el ensayo al alcanzar el último \textit{waypoint}.
 \end{enumerate}
 
 \subsubsection{Resultados}
+
+La Tabla~\ref{tab:resultados_prueba_path_planning} presenta los valores medidos y el veredicto de cumplimiento. El camino planificado entre los \textit{waypoints} mide $383{,}2\ \text{m}$; la trayectoria ejecutada, $371{,}2\ \text{m}$.
 
 \begin{table}[H]
 \centering
@@ -60,31 +65,31 @@ Varianza de curvatura de la trayectoria ejecutada & $\leq 0{,}10\ \text{m}^{-2}$
 \toprule
 \textbf{Métrica} & \textbf{Resultado} & \textbf{Cumple} \\
 \midrule
-Distancia total recorrida [m] & 125,0 & Sí \\
-Tiempo total de recorrido [min:s] & 5:07 & Sí \\
+Distancia total recorrida [m] & 371,2 & Sí \\
+Tiempo total de recorrido [min:s] & 13:51 & No \\
 Cantidad de colisiones [\#] & 0 & Sí \\
-Desviación lateral media [m] & 0,037 & Sí \\
-Desviación lateral máxima en corredor estrecho [m] & 0,228 & Sí \\
+Desviación lateral media [m] & 0,015 & Sí \\
+Desviación lateral máxima en corredor estrecho [m] & 0,081 & Sí \\
 Cantidad de replanificaciones [\#] & 2 & Sí \\
-Varianza de curvatura [m$^{-2}$] & 0,039 & Sí \\
+Varianza de curvatura [m$^{-2}$] & 0,344 & No \\
 \bottomrule
 \end{tabular}
-\caption{Resultados medidos de la prueba de planificación y seguimiento de trayectoria.}
+\caption{Resultados medidos de la prueba de planificación y seguimiento de trayectoria sobre MissionA.}
 \label{tab:resultados_prueba_path_planning}
 \end{table}
 
-El robot completó un recorrido de 125,0 m en 5 min 7 s sin colisiones con obstáculos estáticos. La desviación lateral media respecto del camino planificado fue de 0,037 m, con un pico de 0,228 m en el tramo de corredor estrecho, por debajo de los umbrales establecidos. Se registraron dos replanificaciones ante desvíos locales del entorno. La varianza de curvatura de la trayectoria ejecutada fue de 0,039 m$^{-2}$, indicando un seguimiento suave del camino. Las Figuras~\ref{fig:prueba_path_trayectorias} y~\ref{fig:prueba_path_error} muestran la superposición de trayectorias y el error lateral acumulado.
+El recorrido ejecutado fue de $371{,}2\ \text{m}$ en 13 min 51 s, sin colisiones. A $0{,}45\ \text{m/s}$ ese largo supera los 10 min del criterio, de modo que el tiempo no cumple. La desviación lateral media fue de $0{,}015\ \text{m}$. En el corredor estrecho el máximo fue de $0{,}081\ \text{m}$, asociado a un recorte de esquina en el laberinto. La serie completa alcanza $0{,}52\ \text{m}$ en un instante aislado; ese valor no es el máximo del corredor que evalúa el criterio. Se registraron dos replanificaciones, con un obstáculo sintético insertado para forzar una de ellas. La varianza de curvatura es de $0{,}344\ \text{m}^{-2}$ y no cumple el umbral de $0{,}10\ \text{m}^{-2}$: el A* de ocho vecinos en el laberinto impone giros de unos $90^\circ$, y esa cifra describe la poligonal del plan, no una oscilación del seguimiento. Las Figuras~\ref{fig:prueba_path_trayectorias} y~\ref{fig:prueba_path_error} muestran el camino y el error lateral.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.9\textwidth]{Figures/prueba_path_trayectorias.png}
-\caption{Trayectoria planificada y trayectoria ejecutada en el escenario de misión.}
+\includegraphics[width=\textwidth]{Figures/prueba_path_trayectorias.png}
+\caption{Trayectoria planificada y trayectoria ejecutada sobre MissionA. Los números son los \textit{waypoints}: el plan es la unión de un A* entre cada par, no un camino directo al final. La pose es conocida.}
 \label{fig:prueba_path_trayectorias}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.9\textwidth]{Figures/prueba_path_error_lateral.png}
-\caption{Error lateral respecto del camino planificado en función de la distancia recorrida.}
+\includegraphics[width=\textwidth]{Figures/prueba_path_error_lateral.png}
+\caption{Error lateral respecto del camino planificado. Las referencias son $0{,}15\ \text{m}$ para la media y $0{,}30\ \text{m}$ para el pico en el corredor.}
 \label{fig:prueba_path_error}
 \end{figure}

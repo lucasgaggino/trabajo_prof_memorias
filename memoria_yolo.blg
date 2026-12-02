@@ -1,0 +1,89 @@
+This is BibTeX, Version 0.99d
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: memoria_yolo.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: biblatex.bst
+Reallocating 'name_of_file' (item size: 1) to 17 items.
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Reallocating 'name_of_file' (item size: 1) to 12 items.
+A level-1 auxiliary file: portada.aux
+Reallocating 'name_of_file' (item size: 1) to 26 items.
+A level-1 auxiliary file: Chapters/presentacion.aux
+Reallocating 'name_of_file' (item size: 1) to 34 items.
+A level-1 auxiliary file: Chapters/introduccion_teorica.aux
+Reallocating 'name_of_file' (item size: 1) to 30 items.
+A level-1 auxiliary file: Chapters/analisis_tecnico.aux
+Reallocating 'name_of_file' (item size: 1) to 30 items.
+A level-1 auxiliary file: Chapters/analisis_mercado.aux
+Reallocating 'name_of_file' (item size: 1) to 23 items.
+A level-1 auxiliary file: Chapters/prototipo.aux
+Reallocating 'name_of_file' (item size: 1) to 23 items.
+A level-1 auxiliary file: Chapters/simulador.aux
+Reallocating 'name_of_file' (item size: 1) to 34 items.
+A level-1 auxiliary file: Chapters/pruebas_y_resultados.aux
+Reallocating 'name_of_file' (item size: 1) to 26 items.
+A level-1 auxiliary file: Chapters/conclusiones.aux
+Reallocating 'name_of_file' (item size: 1) to 25 items.
+A level-1 auxiliary file: Appendices/AppendixA.aux
+Reallocating 'glb_str_end' (item size: 4) to 20 items.
+Reallocating 'glb_str_ptr' (item size: 4) to 20 items.
+Reallocating 'global_strs' (item size: 1) to 4000000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'field_info' (item size: 4) to 12980 items.
+Database file #1: memoria_yolo-blx.bib
+Database file #2: references.bib
+Biblatex version: 3.19
+Reallocating 'wiz_functions' (item size: 4) to 9000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+You've used 57 entries,
+            6399 wiz_defined-function locations,
+            1540 strings with 19599 characters,
+and the built_in function-call counts, 501727 in all, are:
+= -- 41293
+> -- 9930
+< -- 1898
++ -- 17513
+- -- 5403
+* -- 32955
+:= -- 59124
+add.period$ -- 0
+call.type$ -- 57
+change.case$ -- 1118
+chr.to.int$ -- 354
+cite$ -- 112
+duplicate$ -- 50802
+empty$ -- 42255
+format.name$ -- 3878
+if$ -- 98557
+int.to.chr$ -- 0
+int.to.str$ -- 152
+missing$ -- 0
+newline$ -- 1875
+num.names$ -- 2947
+pop$ -- 20776
+preamble$ -- 1
+purify$ -- 1520
+quote$ -- 0
+skip$ -- 11288
+stack$ -- 0
+substring$ -- 77603
+swap$ -- 8473
+text.length$ -- 1328
+text.prefix$ -- 0
+top$ -- 1
+type$ -- 1911
+warning$ -- 0
+while$ -- 6784
+width$ -- 0
+write$ -- 1819

@@ -2,29 +2,38 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Métricas de validación del checkpoint conservado. Son medias sobre ave, dron, cometa y avión.}}{15}{table.caption.8}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Estimación de costos de componentes principales del prototipo.}}{17}{table.caption.8}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Estimación de costos de componentes principales del prototipo.}}{20}{table.caption.13}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Mensajes, códigos y uso del payload}}{34}{table.caption.33}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Mensajes, códigos y uso de la carga útil.}}{36}{table.caption.38}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {7.1}{\ignorespaces Criterios de aprobación de la prueba de mapeo con LiDAR simulado.}}{40}{table.caption.41}%
-\contentsline {table}{\numberline {7.2}{\ignorespaces Resultados medidos de la prueba de mapeo con LiDAR simulado.}}{40}{table.caption.44}%
-\contentsline {table}{\numberline {7.3}{\ignorespaces Criterios de aprobación de la prueba de planificación y seguimiento de trayectoria.}}{42}{table.caption.50}%
-\contentsline {table}{\numberline {7.4}{\ignorespaces Resultados medidos de la prueba de planificación y seguimiento de trayectoria.}}{43}{table.caption.53}%
-\contentsline {table}{\numberline {7.5}{\ignorespaces Criterios de aprobación de la prueba de localización global bajo ruido de medición.}}{44}{table.caption.59}%
-\contentsline {table}{\numberline {7.6}{\ignorespaces Resultados medidos de la prueba de localización global bajo ruido de medición.}}{45}{table.caption.62}%
-\contentsline {table}{\numberline {7.7}{\ignorespaces Criterios de aprobación de la prueba de conmutación FSM ante evento dinámico.}}{47}{table.caption.68}%
-\contentsline {table}{\numberline {7.8}{\ignorespaces Resultados medidos de la prueba de conmutación FSM ante evento dinámico.}}{48}{table.caption.71}%
-\contentsline {table}{\numberline {7.9}{\ignorespaces Criterios de aprobación de la prueba de movilidad del prototipo.}}{49}{table.caption.75}%
-\contentsline {table}{\numberline {7.10}{\ignorespaces Resultados medidos de la prueba de movilidad del prototipo.}}{49}{table.caption.78}%
-\contentsline {table}{\numberline {7.11}{\ignorespaces Criterios de aprobación de la prueba cinemática de torreta.}}{50}{table.caption.82}%
-\contentsline {table}{\numberline {7.12}{\ignorespaces Resultados medidos de la prueba cinemática de torreta.}}{51}{table.caption.85}%
-\contentsline {table}{\numberline {7.13}{\ignorespaces Criterios de aprobación de la prueba de detección y seguimiento.}}{51}{table.caption.89}%
-\contentsline {table}{\numberline {7.14}{\ignorespaces Resultados medidos de la prueba de detección y seguimiento.}}{52}{table.caption.92}%
-\contentsline {table}{\numberline {7.15}{\ignorespaces Criterios de aprobación de la prueba de disparo.}}{52}{table.caption.96}%
-\contentsline {table}{\numberline {7.16}{\ignorespaces Resultados medidos de la prueba de disparo.}}{53}{table.caption.99}%
-\contentsline {table}{\numberline {7.17}{\ignorespaces Criterios de aprobación de la prueba de trackeo múltiple y disparo.}}{54}{table.caption.103}%
-\contentsline {table}{\numberline {7.18}{\ignorespaces Resultados medidos de la prueba de trackeo múltiple y disparo.}}{54}{table.caption.106}%
+\contentsline {table}{\numberline {7.1}{\ignorespaces Configuración del LiDAR simulado y del mapeo por \textit {log-odds} sobre MissionA.}}{43}{table.caption.46}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Criterios de aprobación de la prueba de mapeo con LiDAR simulado.}}{43}{table.caption.49}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Resultados medidos de la prueba de mapeo con LiDAR simulado sobre MissionA.}}{44}{table.caption.52}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Criterios de aprobación de la prueba de planificación y seguimiento de trayectoria.}}{46}{table.caption.58}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Resultados medidos de la prueba de planificación y seguimiento de trayectoria sobre MissionA.}}{47}{table.caption.61}%
+\contentsline {table}{\numberline {7.6}{\ignorespaces Criterios de aprobación de la prueba de localización global bajo ruido de medición.}}{50}{table.caption.68}%
+\contentsline {table}{\numberline {7.7}{\ignorespaces Resultados de la fusión GPS y odometría en la prueba de localización sobre MissionA.}}{50}{table.caption.71}%
+\contentsline {table}{\numberline {7.8}{\ignorespaces Criterios de aprobación de la prueba de conmutación FSM ante evento dinámico.}}{53}{table.caption.78}%
+\contentsline {table}{\numberline {7.9}{\ignorespaces Resultados medidos de la prueba de conmutación FSM ante evento dinámico. El tiempo de retorno es la mediana de las cinco corridas con evento.}}{54}{table.caption.81}%
+\contentsline {table}{\numberline {7.10}{\ignorespaces Criterios de aprobación de la detección sobre video simulado.}}{56}{table.caption.87}%
+\contentsline {table}{\numberline {7.11}{\ignorespaces Resultados de la detección de la clase \texttt {drone} sobre el video simulado.}}{56}{table.caption.90}%
+\contentsline {table}{\numberline {7.12}{\ignorespaces Criterios de aprobación de la prueba de movilidad del prototipo. La velocidad en plano es la teórica de la Sección~\ref {sec:motores_traccion}.}}{59}{table.caption.97}%
+\contentsline {table}{\numberline {7.13}{\ignorespaces Resultados medidos de la prueba de movilidad del prototipo.}}{59}{table.caption.100}%
+\contentsline {table}{\numberline {7.14}{\ignorespaces Criterios de aprobación de la prueba de velocidad y aceleración de la tracción.}}{62}{table.caption.105}%
+\contentsline {table}{\numberline {7.15}{\ignorespaces Resultados medidos de la prueba de velocidad y aceleración de la tracción.}}{62}{table.caption.108}%
+\contentsline {table}{\numberline {7.16}{\ignorespaces Crucero a comando máximo ($u = 1$) en la prueba de velocidad de la tracción. La distancia es la integral de la velocidad del \textit {encoder}.}}{62}{table.caption.109}%
+\contentsline {table}{\numberline {7.17}{\ignorespaces Respuesta al escalón 128 $\rightarrow $ 255 y a la parada 255 $\rightarrow $ 128. El $t_{s,5\%}$ se extiende por mesetas del \textit {encoder} posteriores al ingreso a la banda.}}{63}{table.caption.110}%
+\contentsline {table}{\numberline {7.18}{\ignorespaces Criterios de aprobación de la prueba cinemática de torreta.}}{67}{table.caption.119}%
+\contentsline {table}{\numberline {7.19}{\ignorespaces Resultados medidos de la prueba cinemática de torreta.}}{67}{table.caption.122}%
+\contentsline {table}{\numberline {7.20}{\ignorespaces Carrera y velocidad angular media del barrido tope a tope, sobre los barridos de cada eje. $\bar {\omega }$ es la media de $\Delta \theta / t$.}}{68}{table.caption.123}%
+\contentsline {table}{\numberline {7.21}{\ignorespaces Tiempo y velocidad angular media de cada sentido. El tiempo es el del barrido entre topes.}}{68}{table.caption.124}%
+\contentsline {table}{\numberline {7.22}{\ignorespaces Criterios de aprobación de la prueba de seguimiento visual de la torreta.}}{71}{table.caption.132}%
+\contentsline {table}{\numberline {7.23}{\ignorespaces Resultados medidos de la prueba de seguimiento visual de la torreta.}}{72}{table.caption.135}%
+\contentsline {table}{\numberline {7.24}{\ignorespaces Métricas por evento de la prueba de seguimiento visual de la torreta. $\bar {\omega } = \Delta \theta / t_{s,5\%}$ es la velocidad media equivalente para cubrir el salto angular.}}{72}{table.caption.136}%
+\contentsline {table}{\numberline {7.25}{\ignorespaces Criterios de aprobación de la prueba de disparo.}}{76}{table.caption.144}%
+\contentsline {table}{\numberline {7.26}{\ignorespaces Resultados medidos de la prueba de disparo sobre blanco estacionario a $10\ \text {m}$.}}{76}{table.caption.147}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }

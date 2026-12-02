@@ -1,3 +1,55 @@
-\section{sección 1}
-\section{sección 2}
+\section{Entrenamiento del detector de objetivos}
+\label{sec:analisis_detector}
 
+El detector descrito en la Sección~\ref{sec:deteccion_objetos} es un YOLO26s ajustado de forma supervisada sobre fotografías reales. Cada muestra aporta la clase y la caja delimitadora. Las cuatro clases son ave, dron, cometa y avión. Ave, cometa y avión fijan la frontera con las siluetas que comparten el cielo: esa es la distinción con la que el entrenamiento ataca el falso positivo. La cometa es la clase escasa, con 28 instancias frente a 606 aves y 516 drones. El avión suma 84. El reparto de imágenes es de 880 para entrenar, 172 para validar y 42 para probar.
+
+La entrada es de $640\ \text{px}$. Se programaron 100 épocas con paciencia de 20, y el lazo se detuvo en la época 84. El punto de control conservado es el de la época 64, la de mayor mAP$_{50-95}$ de validación. Precisión, \textit{recall} y mAP de la Tabla~\ref{tab:yolo_validacion} son medias sobre las cuatro clases, no la clase dron aislada. La prueba sobre video simulado, que sí aísla la clase dron, está en la Sección~\ref{sec:prueba_yolo}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{8.8cm} p{4.1cm}}
+\toprule
+\textbf{Métrica en validación, época 64} & \textbf{Valor} \\
+\midrule
+Precisión media & 0,938 \\
+\textit{Recall} medio & 0,773 \\
+mAP$_{50}$ & 0,847 \\
+mAP$_{50-95}$ & 0,568 \\
+\bottomrule
+\end{tabular}
+\caption{Métricas de validación del checkpoint conservado. Son medias sobre ave, dron, cometa y avión.}
+\label{tab:yolo_validacion}
+\end{table}
+
+La Figura~\ref{fig:yolo_etiquetas} muestra el desbalance y el tamaño de las cajas: la masa de objetos es pequeña respecto del cuadro. La Figura~\ref{fig:yolo_curvas} recorre las pérdidas y las métricas. La pérdida de entrenamiento sigue bajando hasta la época 84; el mAP$_{50-95}$ de validación alcanza su máximo en la época 64 y la paciencia corta el ajuste veinte épocas después. La Figura~\ref{fig:yolo_val_batch} es un lote de validación con la predicción del modelo sobre fotografías reales.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/yolo_etiquetas.jpg}
+\caption{Etiquetas del conjunto de entrenamiento. Arriba, cantidad de instancias por clase y cajas superpuestas. Abajo, posición y tamaño normalizados de las cajas.}
+\label{fig:yolo_etiquetas}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/yolo_curvas.png}
+\caption{Curvas de entrenamiento de YOLO26s. Las pérdidas de caja, de clase y L1 bajan en entrenamiento y en validación. Precisión, \textit{recall}, mAP$_{50}$ y mAP$_{50-95}$ son medias sobre las cuatro clases.}
+\label{fig:yolo_curvas}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/yolo_val_batch.jpg}
+\caption{Lote de validación con las cajas predichas. Las fotografías son reales e incluyen drones, aves y aviones, que son las clases con las que el detector separa el blanco de los falsos positivos.}
+\label{fig:yolo_val_batch}
+\end{figure}
+
+La Figura~\ref{fig:yolo_confusion} es la matriz de confusión de validación, normalizada por columna. En la columna del dron, $0{,}97$ de las instancias se predicen como dron y $0{,}03$ no se detectan. En la del ave, $0{,}96$ se predicen como ave y $0{,}04$ como dron. En la del avión, $0{,}83$ quedan en su clase y $0{,}11$ se confunden con dron. La cometa, con 28 instancias, acierta $0{,}50$: $0{,}30$ no se detecta y el resto se reparte entre ave y dron. La columna de fondo describe la composición de las detecciones sin objeto, no una tasa sobre el cielo: $0{,}53$ de esos falsos positivos se etiquetan como ave y $0{,}34$ como dron. El dron de validación se recupera bien y casi no se confunde con el ave; el residuo de falsos positivos vive en el fondo y en la cometa, que es la clase con menos ejemplos \citep{jocher2026yolo26,lin2014coco}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.82\textwidth]{Figures/yolo_confusion.png}
+\caption{Matriz de confusión normalizada por columna, sobre el conjunto de validación. La diagonal es la fracción de cada clase verdadera recuperada con esa etiqueta.}
+\label{fig:yolo_confusion}
+\end{figure}

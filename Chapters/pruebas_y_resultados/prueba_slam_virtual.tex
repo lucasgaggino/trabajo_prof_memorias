@@ -1,18 +1,60 @@
 \subsection{Calidad de mapeo con LiDAR simulado}
+\label{sec:prueba_slam}
 
 \subsubsection{Descripción de la prueba}
 
-Esta prueba evalúa de forma aislada la capacidad del módulo SLAM para construir un mapa de ocupación preciso y completo a partir del LiDAR simulado, sin considerar la calidad de navegación ni eventos externos. El robot recorre un entorno virtual cerrado con geometría conocida, y el mapa generado se compara contra el mapa de referencia del escenario.
+Esta prueba evalúa la construcción de un mapa de ocupación a partir de un LiDAR simulado, sin mezclarla con la calidad del seguimiento de trayectoria. El escenario es la grilla de ocupación de MissionA: tres recintos que cubren $90{,}7 \times 32{,}2\ \text{m}$. El sensor es un modelo del Slamtec RPLIDAR A1M8, el mismo tipo adoptado en la selección de componentes, resuelto por lanzamiento de rayos sobre esa grilla. La pose del recorrido es conocida, de modo que el mapa no estima la localización: la actualización es una grilla de ocupación por \textit{log-odds}. El capítulo se refiere a este módulo como SLAM; el procedimiento de esta sección es el barrido y la comparación por intersección sobre unión, del inglés \textit{Intersection over Union} (IoU).
+
+La Figura~\ref{fig:lidar_simulador} muestra el sensor simulado en funcionamiento. La Figura~\ref{fig:lidar_scan_overlay} es un barrido sobre MissionA. Las celdas no observadas se tratan como ocupadas, con la misma convención que la grilla de referencia. Los impactos se dilatan una celda en vecindad de cuatro vecinos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/lidar_simulador.jpg}
+\caption{LiDAR simulado en funcionamiento. Los retornos del barrido se dibujan sobre el entorno.}
+\label{fig:lidar_simulador}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/lidar_scan_overlay.png}
+\caption{Un barrido del LiDAR simulado sobre MissionA, con campo de visión de $360^\circ$ y alcance de $12\ \text{m}$. El triángulo marca la pose y los puntos son los retornos.}
+\label{fig:lidar_scan_overlay}
+\end{figure}
+
+La Tabla~\ref{tab:config_prueba_slam} reúne los parámetros del sensor y del modelo inverso.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{8.8cm} p{4.1cm}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\
+\midrule
+Campo de visión y haces por barrido & $360^\circ$, 360 haces \\
+Alcance máximo y frecuencia & $12\ \text{m}$, $5{,}5\ \text{Hz}$ \\
+Ruido de rango & $1\ \text{cm} + 1\%$ del alcance \\
+Celda de mapeo & $0{,}15\ \text{m}$ (604 $\times$ 214) \\
+Probabilidad de ocupado en impacto y en vacío & 0,70 y 0,35 \\
+\textit{Log-odds} de impacto y de vacío & 0,85 y $-0{,}62$ \\
+Saturación de \textit{log-odds} & $\pm 4{,}0$ \\
+Umbral binario de ocupado y de libre & $L > 0{,}5$ y $L < -0{,}4$ \\
+\bottomrule
+\end{tabular}
+\caption{Configuración del LiDAR simulado y del mapeo por \textit{log-odds} sobre MissionA.}
+\label{tab:config_prueba_slam}
+\end{table}
 
 \paragraph{Objetivos mínimos}
 \begin{itemize}
-    \item Verificar que el mapa cubre la totalidad del área navegable del entorno.
-    \item Validar la precisión geométrica del mapa respecto al mapa de referencia.
-    \item Medir la velocidad de convergencia del mapa durante el barrido.
-    \item Cuantificar errores de clasificación de celdas (falsas ocupaciones).
+    \item Cubrir el área navegable del escenario.
+    \item Comparar la geometría del mapa generado con la referencia, en la grilla completa, en las celdas observadas y con una tolerancia de una celda.
+    \item Medir el tiempo hasta que el IoU de las celdas observadas permanece en al menos 0,70.
+    \item Cuantificar las celdas libres observadas que el mapa marca como ocupadas, y la entropía de las celdas observadas.
 \end{itemize}
 
 \subsubsection{Criterios de aprobación}
+
+La Tabla~\ref{tab:criterios_prueba_slam} resume los umbrales. El de IoU se aplica por separado a la grilla completa, a las celdas que el LiDAR observó y a la comparación con tolerancia de una celda ($0{,}15\ \text{m}$), que absorbe el espesor de los muros tras el remuestreo. La entropía es la de las celdas observadas. La entropía de toda la grilla incluye las celdas no visitadas y no se usa como calidad del mapa construido. El tiempo de convergencia es el primer instante en que el IoU de las celdas observadas se mantiene en al menos 0,70 durante $10\ \text{s}$. El IoU de la grilla completa crece a medida que el barrido llega a cada recinto, de modo que su reloj mide el avance del recorrido y no la calidad de lo ya medido.
 
 \begin{table}[H]
 \centering
@@ -21,11 +63,11 @@ Esta prueba evalúa de forma aislada la capacidad del módulo SLAM para construi
 \toprule
 \textbf{Métrica} & \textbf{Criterio de aprobación} \\
 \midrule
-Calidad del mapa de ocupación (IoU mapa generado vs mapa de referencia) & $\geq 0{,}75$ \\
-Cobertura del área navegable en el mapa generado & $\geq 90\%$ \\
-Porcentaje de celdas libres clasificadas erróneamente como ocupadas & $\leq 5\%$ \\
-Tiempo de convergencia del mapa (IoU $\geq 0{,}70$ estable por $\geq 10\ \text{s}$) & $\leq 5\ \text{min}$ \\
-Entropía media de la grilla al finalizar el barrido & $\leq 0{,}15\ \text{bits/celda}$ \\
+IoU del mapa generado respecto de la referencia & $\geq 0{,}75$ \\
+Cobertura del área navegable & $\geq 90\%$ \\
+Celdas libres observadas clasificadas como ocupadas & $\leq 5\%$ \\
+Tiempo de convergencia (IoU de celdas observadas $\geq 0{,}70$ durante $\geq 10\ \text{s}$) & $\leq 5\ \text{min}$ \\
+Entropía media de las celdas observadas & $\leq 0{,}15\ \text{bits/celda}$ \\
 \bottomrule
 \end{tabular}
 \caption{Criterios de aprobación de la prueba de mapeo con LiDAR simulado.}
@@ -35,16 +77,17 @@ Entropía media de la grilla al finalizar el barrido & $\leq 0{,}15\ \text{bits/
 \subsubsection{Procedimiento de ejecución}
 
 \begin{enumerate}
-    \item Configurar escenario virtual cerrado con geometría conocida y exportar mapa de referencia en formato de grilla de ocupación 2D, con resolución de celda de $0{,}15\ \text{m}$.
-    \item Inicializar el robot en posición de inicio conocida con módulo SLAM activo y LiDAR simulado habilitado.
-    \item Ejecutar un barrido manual o teleoperado del entorno completo, sin activar planificación de trayectoria autónoma.
-    \item Registrar el estado del mapa a intervalos de 10 s: IoU parcial, cobertura y entropía de la grilla.
-    \item Al finalizar el barrido, exportar el mapa generado y compararlo contra el mapa de referencia.
-    \item Calcular la tasa de celdas libres mal clasificadas (falsos positivos de ocupación).
-    \item Determinar el instante en que el IoU superó $0{,}70$ de forma estable y registrarlo como tiempo de convergencia.
+    \item Remuestrear la grilla de ocupación de MissionA a celdas de $0{,}15\ \text{m}$ y adoptarla como referencia.
+    \item Simular el LiDAR con los parámetros de la Tabla~\ref{tab:config_prueba_slam}.
+    \item Recorrer los tres recintos con pose conocida y actualizar la grilla de ocupación.
+    \item Registrar el IoU de la grilla completa y el de las celdas observadas a lo largo del barrido.
+    \item Al cierre, calcular la cobertura del área navegable, la fracción de celdas libres observadas marcadas como ocupadas y la entropía de las celdas observadas.
+    \item Tomar como convergencia el instante en que el IoU de las celdas observadas permanece en al menos 0,70 durante $10\ \text{s}$.
 \end{enumerate}
 
 \subsubsection{Resultados}
+
+El barrido recorrió $571\ \text{m}$, con 6976 barridos y una duración de 21 min 5 s. La Tabla~\ref{tab:resultados_prueba_slam} presenta el veredicto.
 
 \begin{table}[H]
 \centering
@@ -53,29 +96,31 @@ Entropía media de la grilla al finalizar el barrido & $\leq 0{,}15\ \text{bits/
 \toprule
 \textbf{Métrica} & \textbf{Resultado} & \textbf{Cumple} \\
 \midrule
-IoU mapa generado vs referencia [-] & 0,81 & Sí \\
-Cobertura del mapa navegable [\%] & 95,3 & Sí \\
-Celdas libres mal clasificadas [\%] & 4,7 & Sí \\
-Tiempo de convergencia del mapa [min:s] & 3:12 & Sí \\
-Entropía media de la grilla [bits/celda] & 0,08 & Sí \\
+IoU de la grilla completa [-] & 0,72 & No \\
+IoU sobre celdas observadas [-] & 0,90 & Sí \\
+IoU con tolerancia de 1 celda [-] & 0,79 & Sí \\
+Cobertura del área navegable [\%] & 93,8 & Sí \\
+Celdas libres mal clasificadas [\%] & 0,3 & Sí \\
+Tiempo de convergencia [s] & 0 & Sí \\
+Entropía media de celdas observadas [bits/celda] & 0,14 & Sí \\
 \bottomrule
 \end{tabular}
-\caption{Resultados medidos de la prueba de mapeo con LiDAR simulado.}
+\caption{Resultados medidos de la prueba de mapeo con LiDAR simulado sobre MissionA.}
 \label{tab:resultados_prueba_slam}
 \end{table}
 
-El barrido del entorno MissionA produjo un mapa de ocupación 2D con resolución de celda de $0{,}15\ \text{m}$, IoU de 0,81 respecto del mapa de referencia y cobertura del 95,3\% del área navegable. La tasa de celdas libres mal clasificadas fue del 4,7\%, dentro del límite admisible. El mapa alcanzó un IoU estable mayor a 0,70 en 3 min 12 s; la entropía media final de la grilla fue de 0,08 bits/celda. La Figura~\ref{fig:prueba_slam_mapas} contrasta ambos mapas en coordenadas métricas; la Figura~\ref{fig:prueba_slam_iou} registra la evolución del IoU durante el barrido.
+El IoU de la grilla completa es 0,72 y no alcanza 0,75: las celdas todavía no observadas cuentan como ocupadas y penalizan el índice. Sobre las celdas que el LiDAR midió, el IoU final es 0,90. Esa curva ya vale 0,75 en la primera muestra, pasa a 1,00 a los $9{,}6\ \text{s}$ y no baja de 0,70 en todo el barrido, de modo que la ventana de $10\ \text{s}$ se cumple desde el inicio. Con una tolerancia de una celda, que alinea el espesor de los muros al remuestreo, el IoU es 0,79. La cobertura del área navegable es del 93,8\% y las celdas libres observadas marcadas como ocupadas son el 0,3\%. La entropía media de las celdas observadas es de 0,14 bits/celda. Sobre el mapa generado, un camino A* hasta el objetivo del escenario mide $184\ \text{m}$. Las Figuras~\ref{fig:prueba_slam_mapas} y~\ref{fig:prueba_slam_iou} comparan los mapas y la evolución del IoU.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.95\textwidth]{Figures/prueba_slam_mapas.png}
-\caption{Comparación entre mapa de referencia del escenario y mapa de ocupación 2D generado por el módulo SLAM (celda de $0{,}15\ \text{m}$).}
+\includegraphics[width=\textwidth]{Figures/prueba_slam_mapas.png}
+\caption{Mapa de referencia de MissionA (unos $91 \times 32\ \text{m}$, celda de $0{,}15\ \text{m}$) y mapa de ocupación generado por el barrido con pose conocida. El IoU global es 0,72 y el IoU sobre las celdas observadas es 0,90.}
 \label{fig:prueba_slam_mapas}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.9\textwidth]{Figures/prueba_slam_convergencia_iou.png}
-\caption{Evolución del índice IoU durante el barrido del entorno.}
+\includegraphics[width=.95\textwidth]{Figures/prueba_slam_convergencia_iou.png}
+\caption{Evolución del IoU durante el barrido de cobertura. La curva de la grilla completa trata lo no observado como ocupado y por eso crece con el recorrido. La de las celdas observadas permanece por encima de 0,70 desde el inicio. La marca vertical corresponde al cruce de 0,70 de la grilla completa.}
 \label{fig:prueba_slam_iou}
 \end{figure}

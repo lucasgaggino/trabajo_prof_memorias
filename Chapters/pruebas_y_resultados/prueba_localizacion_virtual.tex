@@ -1,17 +1,55 @@
 \subsection{Localización global bajo ruido de medición simulado}
+\label{sec:prueba_localizacion}
 
 \subsubsection{Descripción de la prueba}
 
-Esta prueba evalúa de forma aislada la precisión del módulo de localización global cuando la señal de posición absoluta presenta ruido característico de un receptor GPS de baja precisión. Se inyecta una perturbación gaussiana de $\pm 5\ \text{m}$ sobre la posición reportada, y se mide la capacidad del filtro de fusión sensorial para mantener una estimación consistente a lo largo de un recorrido de $120\ \text{m}$.
+Esta prueba evalúa la fusión de un sistema de posicionamiento global, del inglés \textit{Global Positioning System} (GPS), simulado con la odometría, sobre un recorrido de $126{,}0\ \text{m}$ en MissionA. El recorrido es de ida, de los pasillos al laberinto y de ahí al recinto de círculos. La referencia es la pose verdadera del robot en la simulación, verdad de terreno, del inglés \textit{ground truth} (GT). El GPS no es esa pose: es una medición ruidosa a su alrededor. El error de la tabla es la distancia entre la pose fusionada y el GT.
 
 \paragraph{Objetivos mínimos}
 \begin{itemize}
-    \item Verificar que el error medio de posicionamiento global se mantiene dentro del umbral admisible durante todo el recorrido.
-    \item Cuantificar la robustez frente a pérdida y reinicio de la señal GPS simulada.
-    \item Evaluar la precisión de orientación (heading) en tramos rectos, donde el error de posición tiene mayor impacto en navegación.
+    \item Mantener el error de posición de la fusión dentro de los umbrales, con un GPS de desviación $5\ \text{m}$ por eje.
+    \item Recuperar la estimación después de una pérdida de $10\ \text{s}$ de la señal.
+    \item Sostener el rumbo en los tramos rectos con el giróscopo, sin derivarlo del GPS.
 \end{itemize}
 
+\subsubsection{Fundamento de la fusión}
+
+El estimador es un filtro de Kalman extendido (EKF). En el caso lineal y gaussiano, el filtro de Kalman calcula en cada paso la estimación de mínima varianza del estado: primero propaga la media y la covarianza con el modelo de proceso y, después, las corrige con la medición \citep{kalman1960new,welch1995kalman}. La ganancia pondera predicción y medición según sus covarianzas. Si la medición es mucho más incierta que la predicción, la ganancia es pequeña y el estado casi no se mueve \citep{gelb1974applied}.
+
+La cinemática de la pose no es lineal. El EKF linealiza el modelo de movimiento y el de observación alrededor de la estimación corriente, y aplica sobre ese modelo la misma recursión \citep{gelb1974applied,thrun2005probabilistic}. El estado de esta prueba es
+\[
+\mathbf{x} = [x,\ y,\ \theta,\ b]^\top,
+\]
+con la posición en el plano del mapa, el rumbo $\theta$ y el sesgo $b$ del giróscopo. No es un promedio fijo entre el GPS y la odometría. La odometría integra el movimiento de corto plazo y el GPS ancla el largo plazo, que es el reparto de un filtro complementario, implementado aquí por el EKF y no por un coeficiente constante \citep{higgins1975complementary,groves2013gnss}.
+
+La predicción corre a $10\ \text{Hz}$ con el modelo uniciclo de \citet{thrun2005probabilistic}. La entrada lineal $v$ es la odometría y la entrada angular $\omega_{\mathrm{m}}$ es la lectura del giróscopo:
+\begin{align*}
+\theta_{k|k-1} &= \theta_{k-1} + (\omega_{\mathrm{m}} - b)\,\Delta t, \\
+x_{k|k-1} &= x_{k-1} + v\cos\theta_{\mathrm{mid}}\,\Delta t, \\
+y_{k|k-1} &= y_{k-1} + v\sin\theta_{\mathrm{mid}}\,\Delta t, \\
+b_{k|k-1} &= b_{k-1},
+\end{align*}
+con $\theta_{\mathrm{mid}} = \theta_{k-1} + \tfrac{1}{2}(\omega_{\mathrm{m}} - b)\,\Delta t$. La covarianza se propaga como $P_{k|k-1} = F P_{k-1} F^\top + Q$, donde $F$ es el jacobiano del modelo respecto del estado \citep{gelb1974applied}. La odometría inyectada no es el GT: lleva una escala del $0{,}6\%$, un deslizamiento de $0{,}004\ \text{m/s}$ y un sesgo de giróscopo de $0{,}018^\circ/\text{s}$.
+
+El GPS observa solo la posición, a $1\ \text{Hz}$, con $z = [x_{\mathrm{gps}},\ y_{\mathrm{gps}}]^\top$ y $H = [I_2 \mid 0]$. No hay fila de rumbo. A $0{,}45\ \text{m/s}$ el robot se desplaza $0{,}45\ \text{m}$ entre fijaciones, menos que la desviación de $5{,}0\ \text{m}$ por eje del GPS, de modo que un rumbo calculado por diferencia de fijaciones es ruido. El rumbo lo sostiene el giróscopo. El sesgo no se mide directo: al integrar, un sesgo erróneo desvía $x$ e $y$, y el residuo del GPS lo observa mientras el robot avanza \citep{farrell2008aided,groves2013gnss}. Esa integración laxa, en la que el sensor rápido propaga la pose y el GPS solo la corrige, es la arquitectura habitual de la navegación asistida \citep{groves2013gnss,farrell2008aided}.
+
+La desviación simulada es de $5{,}0\ \text{m}$ por eje, pero el filtro no la usa cruda como covarianza de medición. La infla por $2{,}5$,
+\[
+R = (12{,}5\ \text{m})^2 I_2,
+\]
+para no perseguir cada salto. Con $R$ grande frente a $P$, cada fijación aceptada corrige poco; la media de muchas fijaciones es la que ancla la trayectoria \citep{kalman1960new,gelb1974applied}. Si la fijación se aparta más de $18\ \text{m}$ de la posición predicha, se descarta. Ese rechazo es un criterio de validación de la medición \citep{barshalom2001estimation}, aquí con umbral geométrico fijo. La covarianza posterior se actualiza en la forma de Joseph,
+\[
+P \leftarrow (I - KH)\,P\,(I - KH)^\top + K R K^\top,
+\]
+que la mantiene simétrica y definida positiva \citep{gelb1974applied}.
+
+Durante el corte de $10\ \text{s}$ no hay corrección: solo corre la predicción y $P$ crece con $Q$. Al volver el GPS, la ganancia de la primera fijación válida es mayor porque la predicción se volvió más incierta \citep{gelb1974applied,thrun2005probabilistic}. La reconvergencia de esta prueba es el instante en que el error respecto del GT permanece en a lo sumo $3{,}5\ \text{m}$ durante $1\ \text{s}$.
+
+En el software del simulador la pose se lee de la cola de datos del entorno y se usa de forma directa, sin este filtro. Esta sección inyecta el ruido y corre la fusión que el procedimiento describe.
+
 \subsubsection{Criterios de aprobación}
+
+La Tabla~\ref{tab:criterios_prueba_localizacion} resume los umbrales. Todos comparan la fusión con el GT. El GPS crudo no es una fila de la tabla: con $\sigma = 5\ \text{m}$ por eje su error medio ronda los $6{,}3\ \text{m}$ y no puede cumplirlos.
 
 \begin{table}[H]
 \centering
@@ -20,12 +58,12 @@ Esta prueba evalúa de forma aislada la precisión del módulo de localización 
 \toprule
 \textbf{Métrica} & \textbf{Criterio de aprobación} \\
 \midrule
-Error global medio de posicionamiento (trayectoria estimada vs referencia) & $\leq 3{,}5\ \text{m}$ \\
+Error global medio de posicionamiento (fusión vs GT) & $\leq 3{,}5\ \text{m}$ \\
 Percentil 95 del error global de posicionamiento & $\leq 5{,}0\ \text{m}$ \\
-RMSE de trayectoria completa & $\leq 4{,}0\ \text{m}$ \\
-Error máximo de orientación (heading) en tramos rectos & $\leq 8^\circ$ \\
+Raíz del error cuadrático medio (RMSE) de trayectoria completa & $\leq 4{,}0\ \text{m}$ \\
+Error máximo de orientación en tramos rectos & $\leq 8^\circ$ \\
 Deriva acumulada máxima respecto al origen tras $120\ \text{m}$ & $\leq 6{,}0\ \text{m}$ \\
-Tiempo de convergencia tras reinicio de señal GPS simulada & $\leq 5{,}0\ \text{s}$ \\
+Tiempo de reconvergencia tras el corte de GPS & $\leq 5{,}0\ \text{s}$ \\
 \bottomrule
 \end{tabular}
 \caption{Criterios de aprobación de la prueba de localización global bajo ruido de medición.}
@@ -35,16 +73,17 @@ Tiempo de convergencia tras reinicio de señal GPS simulada & $\leq 5{,}0\ \text
 \subsubsection{Procedimiento de ejecución}
 
 \begin{enumerate}
-    \item Configurar escenario virtual con recorrido de referencia de al menos $120\ \text{m}$, incluyendo tramos rectos y curvas de radio conocido.
-    \item Activar módulo de localización global con fusión de odometría y señal GPS simulada.
-    \item Inyectar ruido gaussiano con desviación estándar de $5\ \text{m}$ sobre la posición GPS reportada.
-    \item Registrar trayectoria estimada y trayectoria de referencia a frecuencia mínima de $10\ \text{Hz}$.
-    \item A mitad del recorrido, interrumpir la señal GPS simulada durante $10\ \text{s}$ y luego restablecerla; registrar el tiempo hasta recuperar estimación dentro del umbral.
-    \item Calcular error de posicionamiento punto a punto, error medio, percentil 95, RMSE y deriva acumulada al final del recorrido.
-    \item Extraer muestras de error de orientación en tramos rectos y calcular el error máximo.
+    \item Tomar la grilla de MissionA y un recorrido de referencia de $126{,}0\ \text{m}$, con tramos rectos y curvas.
+    \item Generar el GPS a $1\ \text{Hz}$ con desviación estándar de $5{,}0\ \text{m}$ por eje alrededor del GT.
+    \item Integrar la odometría a $10\ \text{Hz}$ en el EKF y corregir $x$ e $y$ con cada fijación que pase el umbral de $18\ \text{m}$.
+    \item A mitad del recorrido, cortar el GPS durante $10\ \text{s}$ y dejar el filtro en predicción.
+    \item Al restablecer la señal, medir el tiempo hasta que el error permanezca en a lo sumo $3{,}5\ \text{m}$ durante $1\ \text{s}$.
+    \item Calcular el error de posición de la fusión, su media, su percentil 95, el RMSE, la deriva a los $120\ \text{m}$ y el error máximo de rumbo en los tramos rectos.
 \end{enumerate}
 
 \subsubsection{Resultados}
+
+La Tabla~\ref{tab:resultados_prueba_localizacion} presenta los valores de la fusión y el veredicto. El GPS crudo, con el mismo ruido y sin filtro, queda fuera de los umbrales: media $6{,}53\ \text{m}$, percentil 95 de $12{,}99\ \text{m}$ y RMSE de $7{,}36\ \text{m}$. La odometría sola, a los $120\ \text{m}$, acumula $1{,}20\ \text{m}$.
 
 \begin{table}[H]
 \centering
@@ -53,32 +92,39 @@ Tiempo de convergencia tras reinicio de señal GPS simulada & $\leq 5{,}0\ \text
 \toprule
 \textbf{Métrica} & \textbf{Resultado} & \textbf{Cumple} \\
 \midrule
-Error global medio de posicionamiento [m] & 19,68 & No \\
-Percentil 95 del error global [m] & 41,16 & No \\
-RMSE de trayectoria completa [m] & 22,82 & No \\
-Error máximo de orientación en tramos rectos [deg] & 45,0 & No \\
-Deriva acumulada máxima tras $120\ \text{m}$ [m] & 31,9 & No \\
-Tiempo de convergencia tras reinicio GPS [s] & 6,5 & No \\
+Error global medio de posicionamiento [m] & 0,38 & Sí \\
+Percentil 95 del error global [m] & 1,00 & Sí \\
+RMSE de trayectoria completa [m] & 0,48 & Sí \\
+Error máximo de orientación en tramos rectos [deg] & 6,6 & Sí \\
+Deriva acumulada a $120\ \text{m}$ [m] & 0,63 & Sí \\
+Tiempo de reconvergencia tras el corte de GPS [s] & 0,10 & Sí \\
 \bottomrule
 \end{tabular}
-\caption{Resultados medidos de la prueba de localización global bajo ruido de medición.}
+\caption{Resultados de la fusión GPS y odometría en la prueba de localización sobre MissionA.}
 \label{tab:resultados_prueba_localizacion}
 \end{table}
 
-Con la perturbación gaussiana de $\sigma \approx 5\ \text{m}$ sobre la posición GPS reportada, el ensayo no alcanzó los criterios de aprobación: el error medio fue de 19,68 m, el percentil 95 de 41,16 m y el RMSE de 22,82 m. La deriva acumulada al finalizar el recorrido alcanzó 31,9 m y el error máximo de orientación en tramos rectos fue de 45,0$^\circ$. Tras la interrupción simulada de la señal GPS, el tiempo de reconvergencia fue de 6,5 s, por encima del límite de 5,0 s. Las Figuras~\ref{fig:prueba_loc_trayectorias} y~\ref{fig:prueba_loc_error} evidencian la separación entre la trayectoria de referencia y la estimada, así como la evolución temporal del error de posicionamiento.
+El error medio de la fusión es de $0{,}38\ \text{m}$, el percentil 95 de $1{,}00\ \text{m}$ y el RMSE de $0{,}48\ \text{m}$. Durante el corte de $10\ \text{s}$ el filtro sigue con la odometría. Al volver la señal el error ya estaba dentro de $3{,}5\ \text{m}$, y la reconvergencia es de $0{,}10\ \text{s}$. En los tramos rectos el error máximo de rumbo es de $6{,}6^\circ$ y la media de esos tramos es de $1{,}6^\circ$. Las Figuras~\ref{fig:prueba_loc_trayectorias} y~\ref{fig:prueba_loc_error} muestran la estimación junto al GT y el error de la fusión. La Figura~\ref{fig:prueba_loc_gps} muestra el mismo tramo si se une el GPS crudo: esas fijaciones no siguen el recorrido, y la fusión sí queda sobre la referencia.
 
-Para el prototipo físico se estima necesaria la incorporación de un módulo GNSS de mayor precisión horizontal, con CEP $\leq 1{,}5\ \text{m}$ (por ejemplo receptor diferencial o RTK), de modo que la fusión con odometría y el mapa local permita cumplir los umbrales de esta prueba. El módulo GNSS tipo NEO-6M previsto en el diseño aún no fue integrado en la plataforma; su reemplazo o complemento constituye un paso pendiente de la etapa de hardware.
+En el prototipo el módulo de sistema global de navegación por satélite, del inglés \textit{Global Navigation Satellite System} (GNSS), tipo NEO-6M todavía no está integrado. Para repetir esta fusión sobre el hardware sigue vigente un receptor de mayor precisión horizontal, con error circular probable, del inglés \textit{Circular Error Probable} (CEP), de a lo sumo $1{,}5\ \text{m}$.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.9\textwidth]{Figures/prueba_localizacion_trayectorias.png}
-\caption{Trayectoria de referencia y trayectoria estimada bajo ruido de medición global.}
+\includegraphics[width=\textwidth]{Figures/prueba_localizacion_trayectorias.png}
+\caption{Recorrido de referencia y estimación fusionada sobre MissionA. Los puntos son el GPS crudo, con desviación de $5\ \text{m}$ por eje. La curva de la fusión es el resultado de la prueba.}
 \label{fig:prueba_loc_trayectorias}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.9\textwidth]{Figures/prueba_localizacion_error.png}
-\caption{Error de posicionamiento global en función del tiempo de misión.}
+\includegraphics[width=\textwidth]{Figures/prueba_localizacion_error.png}
+\caption{Error de la fusión respecto del GT en función del tiempo. La banda marca el corte de GPS de $10\ \text{s}$. Las referencias son $3{,}5\ \text{m}$ y $5{,}0\ \text{m}$.}
 \label{fig:prueba_loc_error}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_localizacion_gps_crudo.png}
+\caption{Referencia, GPS crudo y fusión sobre el mismo tramo de MissionA. Unir las fijaciones ruidosas no reproduce el recorrido. La fusión sigue a la referencia.}
+\label{fig:prueba_loc_gps}
 \end{figure}

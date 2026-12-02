@@ -3,9 +3,9 @@ El presente análisis evalúa, en forma teórica, la posibilidad de inserción d
 
 \section{Cliente objetivo primario en Argentina}
 
-El cliente objetivo primario es el Estado Nacional, en particular el sector defensa, ya que el producto se alinea con funciones de vigilancia, protección de objetivos críticos y apoyo a operaciones militares. Dentro de este marco, el \textbf{Fondo Nacional de la Defensa (FONDEF)} constituye un instrumento relevante para proyectos de reequipamiento y modernización.\footnote{Ley 27.565 (FONDEF), Boletín Oficial de la República Argentina, 2020.}
+El cliente objetivo primario es el Estado Nacional, en particular el sector defensa, ya que el producto se alinea con funciones de vigilancia, protección de objetivos críticos y apoyo a operaciones militares. Dentro de este marco, el Fondo Nacional de la Defensa (FONDEF) constituye un instrumento relevante para proyectos de reequipamiento y modernización \citep{ley27565fondef}.
 
-La Ley 27.565 establece que el FONDEF financia la recuperación, modernización e incorporación de material para las Fuerzas Armadas, y además fija criterios que favorecen.\footnote{Ministerio de Defensa de la Nación, Fondo Nacional de la Defensa (FONDEF), sitio oficial.}
+La Ley 27.565 establece que el FONDEF financia la recuperación, modernización e incorporación de material para las Fuerzas Armadas, y además fija criterios que favorecen \citep{ley27565fondef,mindef_fondef}:
 \begin{itemize}
     \item Sustitución de importaciones y desarrollo de proveedores locales.
     \item Innovación tecnológica e industrial.
@@ -18,20 +18,18 @@ Estos criterios son consistentes con un desarrollo nacional que combine hardware
 
 \subsection{Sector público argentino}
 \begin{itemize}
-    \item \textbf{Defensa:} presentación de capacidad al Ministerio de Defensa y Fuerzas Armadas, con foco en vigilancia de instalaciones, protección de bases y apoyo a defensa de punto contra drones.
-    \item \textbf{Seguridad interior:} fuerzas federales y organismos de seguridad para resguardo de infraestructura crítica y eventos de alta exposición.\footnote{Decreto 21/2025, Boletín Oficial de la República Argentina, operación contractual para sistema antidrones.}
+    \item Defensa: presentación de capacidad al Ministerio de Defensa y Fuerzas Armadas, con foco en vigilancia de instalaciones, protección de bases y apoyo a defensa de punto contra drones.
+    \item Seguridad interior: fuerzas federales y organismos de seguridad para resguardo de infraestructura crítica y eventos de alta exposición, con antecedentes recientes de adquisición de sistemas antidrones \citep{decreto21_2025}.
 \end{itemize}
 
-En términos de canal formal de contratación, las adquisiciones estatales se publican y gestionan en la plataforma COMPR.AR,\footnote{COMPR.AR, Portal de Compras Públicas de la República Argentina.} con avisos vinculados en Boletín Oficial, incluyendo procesos de organismos militares.\footnote{Boletín Oficial de la República Argentina, ejemplo de contratación de la Armada Argentina, Licitación Pública 0456/2025.}
+En términos de canal formal de contratación, las adquisiciones estatales se publican y gestionan en la plataforma COMPR.AR \citep{comprar}, con avisos en el Boletín Oficial. Un antecedente directo de esta categoría de producto es la Licitación Pública 0943/2025 del Ejército Argentino, cuyo objeto es la adquisición de un sistema integral antidrón transportable \citep{ejercito2025antidron}.
 
-Como referencia comparada para compras de capacidades complejas de defensa, los procesos de NSPA (OTAN) muestran estructuras documentales con \textit{Statement of Work}, matriz de evaluación técnica y requisitos de seguridad.\footnote{NATO Support and Procurement Agency (NSPA), eProcurement, oportunidad de soporte C-UAS.}
-
-En el plano regional, existen antecedentes de adquisiciones públicas de drones por fuerzas armadas, como la compra de drones de observación del Ejército de Chile.\footnote{ChileCompra, Licitación ID 3385-5-L124, adquisición de drones de observación por el Ejército de Chile.}
+La literatura de ingeniería describe estos sistemas, también llamados sistemas contra vehículos aéreos no tripulados, como plataformas en su mayoría terrestres. Su arquitectura separa la detección y la identificación, el seguimiento, y la mitigación del blanco \citep{kang2020protect}.
 
 \section{Análisis de costos del prototipo}
 
-Para esta etapa se estimó el costo de los componentes principales del prototipo físico. El análisis se limita al prototipo actual y no incluye costos de ingeniería, mano de obra, integración ni escalado productivo.
-Para el costo de energía de impresión 3D se considera un consumo típico de una impresora FDM de escritorio (aproximadamente 165 W de potencia media en operación continua, equivalente a \$0{,}0164~ARS/s a tarifa residencial).
+Para esta etapa se estimó el costo de los componentes principales del prototipo físico, cuyo detalle se presenta en la Tabla~\ref{tab:costos_prototipo}. El análisis se limita al prototipo actual y no incluye costos de ingeniería, mano de obra, integración ni escalado productivo.
+Para el costo de energía de impresión 3D se considera un consumo típico de una impresora de escritorio de modelado por deposición fundida, del inglés \textit{Fused Deposition Modeling} (FDM) (aproximadamente 165 W de potencia media en operación continua, equivalente a \$0{,}0164~ARS/s a tarifa residencial).
 
 \begin{table}[H]
 \centering

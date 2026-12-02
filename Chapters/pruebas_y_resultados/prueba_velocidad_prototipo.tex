@@ -1,0 +1,151 @@
+\subsection{Respuesta de velocidad y aceleración de la tracción}
+\label{sec:prueba_velocidad}
+
+\subsubsection{Descripción de la prueba}
+
+Esta prueba caracteriza la velocidad de traslación del prototipo y su respuesta a un escalón de comando, tanto en la aceleración como en el frenado. A diferencia de los ensayos de la torreta, la velocidad se mide de forma directa: el \textit{firmware} informa las revoluciones por minuto del \textit{encoder} de las ruedas y la velocidad lineal, y ambas magnitudes cumplen de manera exacta
+
+\begin{equation}
+v = \frac{\mathrm{rpm}\cdot 2\pi r}{60},
+\label{eq:v_encoder}
+\end{equation}
+
+con un radio de rueda $r = 125\ \text{mm}$, coherente con el diámetro de $0{,}25\ \text{m}$ usado en la Sección~\ref{sec:motores_traccion}. No interviene una referencia externa de posición, de modo que la distancia recorrida es la integral de la velocidad del \textit{encoder}.
+
+El comando es el de las tramas de tipo \texttt{data} (Sección~\ref{sec:interfaz_control}): un byte por lado de tracción, entre 0 y 255, con neutro en 128. El comando normalizado es $u = \text{byte}/127{,}5 - 1$, y $|u| = 1$ corresponde a la saturación. Durante el ensayo ambos lados reciben el mismo byte y los ejes de la torreta permanecen en torno al neutro, de modo que el movimiento es de traslación recta. El registro denomina orugas a esos dos comandos; en el prototipo cada lado es un par de ruedas unidas por cadena (Sección~\ref{sec:chasis}).
+
+El registro dura $75{,}9\ \text{s}$ y contiene 1130 muestras a unos $15\ \text{Hz}$. La traza tiene tres tramos. En los primeros $6{,}5\ \text{s}$ aparecen pulsos de comando de menos de $0{,}5\ \text{s}$ y el \textit{encoder} permanece en cero, por lo que esos pulsos no se toman como respuesta al escalón. En $t = 6{,}47\ \text{s}$ ambos lados pasan de 128 a 255 ($u$ de 0 a 1) y se mantienen así unos $68\ \text{s}$. En $t = 74{,}81\ \text{s}$ el comando vuelve a 128 y la velocidad cae a cero. No hay escalones intermedios de velocidad.
+
+El \textit{encoder} montado es de 40 pulsos por vuelta y el \textit{firmware} del ensayo contaba 20, de modo que las revoluciones y la velocidad del registro original son el doble de las reales. Las figuras y las métricas de esta sección usan la serie ya dividida por dos. Sobre el registro sin esa corrección se descartaron además 22 muestras aisladas con más de 120 rpm, entre 167 y 582 rpm en ese archivo, y se interpolaron linealmente con las vecinas válidas; después de dividir por dos equivaldrían a entre 83 y 291 rpm, incompatibles con el crucero de unos 34 rpm, y no corresponden a velocidad física. La medición queda además cuantizada en mesetas de unos $0{,}4\ \text{s}$. La banda de $\pm 2\%$ de la velocidad de crucero, de unos $\pm 0{,}009\ \text{m/s}$, es más fina que el escalón del sensor, por lo que no se informa un tiempo de establecimiento al 2\%.
+
+\paragraph{Objetivos mínimos}
+\begin{itemize}
+    \item Verificar que, a comando máximo, la plataforma sostiene un crucero medible.
+    \item Caracterizar la respuesta al escalón de aceleración: retraso, tiempo de subida, sobrepico y establecimiento.
+    \item Caracterizar el frenado al volver el comando a neutro.
+\end{itemize}
+
+\subsubsection{Criterios de aprobación}
+
+La Tabla~\ref{tab:criterios_prueba_velocidad} resume los criterios evaluados. La velocidad de crucero $v_{ss}$ es la mediana de la velocidad filtrada mientras el comando permanece en 255. Una banda se considera alcanzada cuando la velocidad permanece en ella al menos $0{,}30\ \text{s}$. El retraso $t_{delay}$ se mide desde el comando hasta la primera muestra con $v > 0{,}05\,v_{ss}$; $t_{90}$ es el primer instante con $v \geq 0{,}9\,v_{ss}$; y $t_{rise}$ es el tiempo de subida entre el 10\% y el 90\% de $v_{ss}$. El tiempo de parada se mide hasta que $|v|$ cae por debajo del 5\% de $v_{ss}$. El retraso, el tiempo de subida, el sobrepico y la velocidad de crucero se informan como caracterización, sin umbral de aprobación.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{8.8cm} p{4.1cm}}
+\toprule
+\textbf{Métrica} & \textbf{Criterio de aprobación} \\
+\midrule
+Establecimiento del escalón de aceleración & Ingreso a la banda de $\pm 10\%$ de $v_{ss}$ durante al menos $0{,}30\ \text{s}$ \\
+Parada al retornar el comando a neutro & $|v|$ ingresa a la banda del 5\% de $v_{ss}$ \\
+\bottomrule
+\end{tabular}
+\caption{Criterios de aprobación de la prueba de velocidad y aceleración de la tracción.}
+\label{tab:criterios_prueba_velocidad}
+\end{table}
+
+\subsubsection{Procedimiento de ejecución}
+
+\begin{enumerate}
+    \item Ubicar el prototipo en terreno plano, con la torreta en neutro.
+    \item Registrar de forma simultánea el comando enviado por el enlace UART, las revoluciones por minuto y la velocidad que informa el \textit{firmware}. El registro utilizado corresponde al 15 de septiembre de 2026, a las 20:45.
+    \item Aplicar el escalón simultáneo de ambos lados de tracción, de 128 a 255, y sostenerlo.
+    \item Volver ambos lados a 128 y registrar la parada.
+    \item Descartar, en el registro sin corregir, las 22 muestras espurias del \textit{encoder} (rpm mayores a 120) e interpolarlas con las vecinas válidas.
+    \item Dividir por dos las revoluciones y la velocidad, porque el \textit{firmware} contaba 20 pulsos por vuelta y el \textit{encoder} es de 40.
+    \item Calcular $v_{ss}$, $t_{delay}$, $t_{90}$, $t_{rise}$, el tiempo de establecimiento al 10\% y el tiempo de parada sobre la serie corregida.
+\end{enumerate}
+
+\subsubsection{Resultados}
+
+La Tabla~\ref{tab:resultados_prueba_velocidad} presenta el veredicto de cumplimiento. Las Tablas~\ref{tab:crucero_prueba_velocidad} y~\ref{tab:transitorios_prueba_velocidad} reúnen las métricas de caracterización del crucero y de los transitorios.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{8.8cm} p{2.2cm} p{2.8cm}}
+\toprule
+\textbf{Métrica} & \textbf{Resultado} & \textbf{Cumple} \\
+\midrule
+Establecimiento del escalón en la banda de $\pm 10\%$ de $v_{ss}$ & $1{,}75\ \text{s}$ & Sí \\
+Parada dentro del 5\% de $v_{ss}$ & $0{,}53\ \text{s}$ & Sí \\
+\bottomrule
+\end{tabular}
+\caption{Resultados medidos de la prueba de velocidad y aceleración de la tracción.}
+\label{tab:resultados_prueba_velocidad}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{8.8cm} p{4.1cm}}
+\toprule
+\textbf{Magnitud} & \textbf{Valor} \\
+\midrule
+Velocidad de crucero $v_{ss}$ (mediana) & $0{,}45\ \text{m/s}$ (34,4 rpm) \\
+Velocidad media y desvío en el tramo & $0{,}43$ / $0{,}09\ \text{m/s}$ \\
+Equivalencia a comando máximo & $u = 1 \rightarrow 0{,}45\ \text{m/s}$ \\
+Radio de rueda usado por el \textit{firmware} & $125\ \text{mm}$ \\
+Distancia integrada a comando máximo & $29{,}9\ \text{m}$ \\
+\bottomrule
+\end{tabular}
+\caption{Crucero a comando máximo ($u = 1$) en la prueba de velocidad de la tracción. La distancia es la integral de la velocidad del \textit{encoder}.}
+\label{tab:crucero_prueba_velocidad}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{8.8cm} p{4.1cm}}
+\toprule
+\textbf{Magnitud} & \textbf{Valor} \\
+\midrule
+Retraso del \textit{encoder} $t_{delay}$ & $0{,}27\ \text{s}$ \\
+Tiempo hasta $0{,}9\,v_{ss}$, $t_{90}$ & $1{,}13\ \text{s}$ \\
+Tiempo de subida $t_{rise}$ (10\%--90\%) & $0{,}86\ \text{s}$ \\
+Tiempo de establecimiento $t_{s,10\%}$ & $1{,}75\ \text{s}$ \\
+Tiempo de establecimiento $t_{s,5\%}$ & $4{,}48\ \text{s}$ \\
+Velocidad pico $v_{peak}$ & $0{,}50\ \text{m/s}$ (38,1 rpm) \\
+Sobrepico respecto de $v_{ss}$ & 10,8\% \\
+Tiempo de parada & $0{,}53\ \text{s}$ \\
+\bottomrule
+\end{tabular}
+\caption{Respuesta al escalón 128 $\rightarrow$ 255 y a la parada 255 $\rightarrow$ 128. El $t_{s,5\%}$ se extiende por mesetas del \textit{encoder} posteriores al ingreso a la banda.}
+\label{tab:transitorios_prueba_velocidad}
+\end{table}
+
+A comando máximo el crucero es de $0{,}45\ \text{m/s}$ (Figura~\ref{fig:prueba_velocidad_overview}). La media del tramo es menor, $0{,}43\ \text{m/s}$, y el desvío alcanza $0{,}09\ \text{m/s}$ por las caídas transitorias de la medición, no por un segundo régimen de velocidad. La distancia integrada durante el tramo a comando máximo es de $29{,}9\ \text{m}$. Según la conversión del \textit{firmware}, ese crucero corresponde a 34,4 rpm de rueda, por debajo de las 45 rpm con las que la Sección~\ref{sec:motores_traccion} estimaba $0{,}589\ \text{m/s}$. En unidades habituales, $0{,}45\ \text{m/s}$ equivalen a $1{,}62\ \text{km/h}$: queda por debajo del requerimiento de $3\ \text{km/h}$ adoptado para la selección de componentes y de esa velocidad teórica, que la prueba de movilidad toma como objetivo en tramo plano (Tabla~\ref{tab:criterios_prueba_movilidad}). La pendiente y los obstáculos de esa prueba se informan en la Sección~\ref{sec:prueba_movilidad}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_velocidad_overview.png}
+\caption{Ensayo de velocidad de la tracción (15 de septiembre de 2026). Comando enviado por UART, con neutro en 128, y velocidad medida por el \textit{encoder} de 40 pulsos por vuelta ($r = 125\ \text{mm}$; el \textit{firmware} contaba 20 y la serie está dividida por dos). El escalón a comando máximo ($u = 1$) ocurre en $t = 6{,}47\ \text{s}$ y el crucero es $v_{ss} = 0{,}45\ \text{m/s}$. El frenado ocurre en $t = 74{,}81\ \text{s}$.}
+\label{fig:prueba_velocidad_overview}
+\end{figure}
+
+En la aceleración (Figura~\ref{fig:prueba_velocidad_aceleracion}), el \textit{encoder} tarda $0{,}27\ \text{s}$ en registrar movimiento. La subida entre el 10\% y el 90\% de $v_{ss}$ toma $0{,}86\ \text{s}$, y la velocidad alcanza $0{,}9\,v_{ss}$ a los $1{,}13\ \text{s}$ del comando. El pico es de $0{,}50\ \text{m/s}$, un sobrepico del 10,8\% respecto de $v_{ss}$. La banda de $\pm 10\%$ se sostiene a los $1{,}75\ \text{s}$. El tiempo al 5\% se extiende hasta $4{,}48\ \text{s}$ porque, después de haber entrado en la banda, la medición sale de ella en mesetas posteriores; no se interpreta como inestabilidad. Esas mesetas son la resolución del sensor a unos $15\ \text{Hz}$, no la respuesta de un lazo de velocidad de paso fino.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_velocidad_aceleracion.png}
+\caption{Respuesta medida al escalón de comando 128 $\rightarrow$ 255. Retraso de $0{,}27\ \text{s}$, tiempo de subida $t_{rise} = 0{,}86\ \text{s}$ y sobrepico del 10,8\% ($v_{peak} = 0{,}50\ \text{m/s}$). Las mesetas corresponden a la resolución del \textit{encoder}.}
+\label{fig:prueba_velocidad_aceleracion}
+\end{figure}
+
+En el frenado (Figura~\ref{fig:prueba_velocidad_frenado}) el comando vuelve a 128. La velocidad pasa de $0{,}45\ \text{m/s}$ a una meseta de $0{,}11\ \text{m/s}$ durante alrededor de $0{,}5\ \text{s}$, y después cae a cero. El ingreso a la banda de reposo ocurre a los $0{,}53\ \text{s}$. Esa meseta intermedia es cuantización del sensor y no un perfil de frenado continuo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_velocidad_frenado.png}
+\caption{Frenado al pasar el comando de 255 a 128. La velocidad cae de $0{,}45\ \text{m/s}$ a una meseta de $0{,}11\ \text{m/s}$ y luego a cero; el ingreso a la banda de reposo ocurre a los $0{,}53\ \text{s}$.}
+\label{fig:prueba_velocidad_frenado}
+\end{figure}
+
+La Figura~\ref{fig:prueba_velocidad_comando} compara el comando normalizado con la velocidad medida. Durante el crucero $u$ permanece en 1 mientras $v$ oscila alrededor de $0{,}45\ \text{m/s}$, de modo que la equivalencia $u = 1 \rightarrow 0{,}45\ \text{m/s}$ describe el régimen y no una proporcionalidad instantánea entre cada muestra de comando y de velocidad. Al no haber escalones a fracciones intermedias del comando, este ensayo no alcanza para trazar la curva estática $v(u)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_velocidad_comando.png}
+\caption{Comando normalizado $u$ y velocidad medida. El comando permanece saturado ($u = 1$) durante el crucero, mientras la velocidad oscila alrededor de $0{,}45\ \text{m/s}$.}
+\label{fig:prueba_velocidad_comando}
+\end{figure}

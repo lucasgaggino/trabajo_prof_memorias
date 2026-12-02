@@ -1,30 +1,31 @@
 \section{Selección de componentes}
 Se decidieron una serie de requerimientos simplificados para el prototipo a fin de poder seleccionar los componentes y el diseño adecuados.
 \begin{itemize}
-    \item \textbf{Dimensiones:} 60cm x 60cm x60cm
+    \item Dimensiones: $60 \times 60 \times 60\ \text{cm}$.
     
-    \item \textbf{Peso total:} 25Kg
+    \item Peso total: $25\ \text{kg}$.
 
-    \item \textbf{Alcance efectivo:} 50m
+    \item Alcance efectivo: $50\ \text{m}$.
     
-    \item \textbf{Velocidad Máxima:} 3km/h
+    \item Velocidad máxima: $3\ \text{km/h}$.
     
-    %\item \textbf{Autonomia minima:} 6hs
+    %\item Autonomia minima: 6hs
 \end{itemize}
 \subsection{Ruedas}
-Se eligieron ruedas neumáticas 4.10/3.5-4 para 80 kg de carga, estas ruedas presentan buena tracción en terrenos difíciles y una buena capacidad de carga.
+Se eligieron ruedas neumáticas 4.10/3.5-4 para 80 kg de carga, estas ruedas presentan buena tracción en terrenos difíciles y una buena capacidad de carga. Sus datos se resumen en la Figura~\ref{fig:rueda}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=.75\textwidth]{Figures/rueda.png}
+\caption{Datos de las ruedas elegidas.}
 \label{fig:rueda}
-\caption{Datos de las ruedas elegidas}
 \end{figure}
 
 Al conocer el diámetro de las ruedas se pueden calcular el torque y las rpm de los motores.
 
 
-\subsection{motores de tracción}
+\subsection{Motores de tracción}
+\label{sec:motores_traccion}
 
 Para los motores de tracción de opto por motores PGM36-555, que son motores de 24V DC con reductor satelital, estos motores entregan 24Kgf/cm a 45rpm (58rpm en vacio) con un consumo de 0.7A, y un torque maximo de 80Kgf/cm con un consumo de 7.5A.
 
@@ -44,11 +45,11 @@ v_{\text{m/s}} &= \frac{RPM \cdot C}{60} = \frac{45 \cdot 0{,}7854}{60} \approx 
 
 \subsection{Motores de la torreta}
 
-Para los dos ejes de la torreta se opto por motores stepper por su capacidad de mantener la posición al mantener energizadas las bobinas.
+Para los dos ejes de la torreta se optó por motores paso a paso por su capacidad de mantener la posición al mantener energizadas las bobinas.
 
-Para el eje X se opto por un motor tipo nema 17 de aproximadamente 2.6Kg/cm de torque de holding.
+Para el eje X, el de \textit{yaw}, se utiliza un motor paso a paso NEMA 17 de $0{,}6\ \text{N·m}$ de par de retención, con una reducción por correa de $12{,}6:1$.
 
-Para el eje Y, ya que este tiene que sostener el peso del arma se opto por un motor tipo nema 23 con reductor tipo sinfin y corona.
+Para el eje Y, el de \textit{pitch}, que sostiene el arma, se utiliza un NEMA 23 de $1{,}2\ \text{N·m}$ con reductor de sinfín y corona de $60:1$.
 
 \subsection{Drivers de motor}
 
@@ -62,15 +63,15 @@ El motor nema 23 del eje Y ya poseia su propio driver TB6600
 
 \subsection{Interfaz con la PC}
 
-Como el procesamiento sera realizado en la pc y la interfaz solo cumple la tarea de traducir las ordenes de esta a los drivers de motor se opto por una placa de desarrollo arduino nano, ya que esta cuenta con un puerto serie para conectarse a la pc y suficientes pines I/O para controlar todos los motores necesarios.
+Como el procesamiento sera realizado en la pc y la interfaz solo cumple la tarea de traducir las ordenes de esta a los drivers de motor se opto por una placa de desarrollo arduino nano, ya que esta cuenta con un puerto serie para conectarse a la pc y suficientes pines de entrada/salida para controlar todos los motores necesarios. La Figura~\ref{fig:arduino} muestra la distribución de pines de la placa.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{Figures/arduino.jpg}
+\caption{Pinout del Arduino nano.}
 \label{fig:arduino}
-\caption{Pinout del Arduino nano}
 \end{figure}
 
-\subsection{Baterias}
+\subsection{Baterías}
 
 Ya que los motores serian alimentados a 24v se opto por usar baterias recargables de gel de 12V y 7Ah puestas en serie para obtener los 24V

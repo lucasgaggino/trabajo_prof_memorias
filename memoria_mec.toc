@@ -1,0 +1,133 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Resumen}{\es@scroman {i}}{section*.1}%
+\contentsline {chapter}{\numberline {1}Presentación}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introducción}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Antecedentes}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Estado del arte}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Áreas profesionales de relevancia}{3}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Alcance y objetivos}{3}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Objetivos generales}{4}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Objetivos particulares}{4}{subsection.1.5.2}%
+\contentsline {chapter}{\numberline {2}Introducción teórica}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Detección de objetos}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Mapeo}{9}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Path planning}{10}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Seguimiento de ruta}{11}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Simulación}{12}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Análisis técnico}{15}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Entrenamiento del detector de objetivos}{15}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Dimensionamiento mecánico}{18}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Requerimientos y desempeño medido}{19}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Cuentas del prototipo}{19}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Estimación del modelo productivo}{20}{subsection.3.2.3}%
+\contentsline {chapter}{\numberline {4}Análisis de mercado}{23}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Cliente objetivo primario en Argentina}{23}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Mercados potenciales para el producto}{23}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Sector público argentino}{23}{subsection.4.2.1}%
+\contentsline {section}{\numberline {4.3}Análisis de costos del prototipo}{24}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Prototipo}{25}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Selección de componentes}{25}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Ruedas}{25}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Motores de tracción}{26}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Motores de la torreta}{27}{subsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.1.4}Drivers de motor}{27}{subsection.5.1.4}%
+\contentsline {subsection}{\numberline {5.1.5}Interfaz con la PC}{27}{subsection.5.1.5}%
+\contentsline {subsection}{\numberline {5.1.6}Baterías}{27}{subsection.5.1.6}%
+\contentsline {section}{\numberline {5.2}Chasis}{28}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Análisis de implementación}{28}{subsection.5.2.1}%
+\contentsline {subsubsection}{Ejes}{28}{section*.18}%
+\contentsline {subsubsection}{Largueros del chasis}{29}{section*.20}%
+\contentsline {subsubsection}{Pisos}{30}{section*.22}%
+\contentsline {subsubsection}{Coraza superior}{30}{section*.24}%
+\contentsline {subsubsection}{Torreta}{31}{section*.26}%
+\contentsline {subsubsection}{Ensamblaje completo}{32}{section*.28}%
+\contentsline {subsection}{\numberline {5.2.2}Conclusiones del análisis de implementación}{33}{subsection.5.2.2}%
+\contentsline {section}{\numberline {5.3}Software}{33}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Máquina de estados finitos}{34}{subsection.5.3.1}%
+\contentsline {subsubsection}{Estados principales}{34}{section*.30}%
+\contentsline {subsection}{\numberline {5.3.2}Análisis de implementación}{35}{subsection.5.3.2}%
+\contentsline {subsubsection}{Control central y coordinación de módulos}{35}{section*.33}%
+\contentsline {subsubsection}{Seguimiento de objetivos y control de torreta}{36}{section*.34}%
+\contentsline {subsubsection}{Navegación autónoma y planificación de rutas}{37}{section*.35}%
+\contentsline {subsubsection}{Comunicación y mensajería entre módulos}{37}{section*.36}%
+\contentsline {subsubsection}{Configuración y modularidad del sistema}{38}{section*.37}%
+\contentsline {subsection}{\numberline {5.3.3}Conclusiones del análisis de implementación}{38}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}Interfaz y control de motores}{39}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Análisis de implementación}{39}{subsection.5.4.1}%
+\contentsline {subsubsection}{Comunicación}{39}{section*.38}%
+\contentsline {subsubsection}{Drivers}{41}{section*.41}%
+\contentsline {subsubsection}{Drivers para motor de tracción}{41}{section*.42}%
+\contentsline {subsubsection}{Driver motor torreta}{41}{section*.43}%
+\contentsline {subsection}{\numberline {5.4.2}Conclusiones del análisis de implementación}{41}{subsection.5.4.2}%
+\contentsline {chapter}{\numberline {6}Simulador}{43}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Entorno de simulación}{43}{section.6.1}%
+\contentsline {chapter}{\numberline {7}Pruebas y resultados}{45}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Pruebas en simulación}{45}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Estructura de documentación de pruebas}{45}{subsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.1.2}Calidad de mapeo con LiDAR simulado}{45}{subsection.7.1.2}%
+\contentsline {subsubsection}{Descripción de la prueba}{45}{section*.45}%
+\contentsline {paragraph}{Objetivos mínimos}{47}{section*.49}%
+\contentsline {subsubsection}{Criterios de aprobación}{47}{section*.50}%
+\contentsline {subsubsection}{Procedimiento de ejecución}{47}{section*.52}%
+\contentsline {subsubsection}{Resultados}{48}{section*.53}%
+\contentsline {subsection}{\numberline {7.1.3}Planificación y seguimiento de trayectoria en simulación}{49}{subsection.7.1.3}%
+\contentsline {subsubsection}{Descripción de la prueba}{49}{section*.57}%
+\contentsline {paragraph}{Objetivos mínimos}{50}{section*.58}%
+\contentsline {subsubsection}{Criterios de aprobación}{50}{section*.59}%
+\contentsline {subsubsection}{Procedimiento de ejecución}{50}{section*.61}%
+\contentsline {subsubsection}{Resultados}{50}{section*.62}%
+\contentsline {subsection}{\numberline {7.1.4}Localización global bajo ruido de medición simulado}{52}{subsection.7.1.4}%
+\contentsline {subsubsection}{Descripción de la prueba}{52}{section*.66}%
+\contentsline {paragraph}{Objetivos mínimos}{52}{section*.67}%
+\contentsline {subsubsection}{Fundamento de la fusión}{52}{section*.68}%
+\contentsline {subsubsection}{Criterios de aprobación}{54}{section*.69}%
+\contentsline {subsubsection}{Procedimiento de ejecución}{54}{section*.71}%
+\contentsline {subsubsection}{Resultados}{54}{section*.72}%
+\contentsline {subsection}{\numberline {7.1.5}Conmutación de estado FSM ante evento dinámico}{56}{subsection.7.1.5}%
+\contentsline {subsubsection}{Descripción de la prueba}{56}{section*.77}%
+\contentsline {paragraph}{Objetivos mínimos}{56}{section*.78}%
+\contentsline {subsubsection}{Criterios de aprobación}{57}{section*.79}%
+\contentsline {subsubsection}{Procedimiento de ejecución}{57}{section*.81}%
+\contentsline {subsubsection}{Resultados}{57}{section*.82}%
+\contentsline {subsection}{\numberline {7.1.6}Detección de drones en video simulado}{59}{subsection.7.1.6}%
+\contentsline {subsubsection}{Descripción de la prueba}{59}{section*.86}%
+\contentsline {paragraph}{Objetivos mínimos}{59}{section*.87}%
+\contentsline {subsubsection}{Criterios de aprobación}{59}{section*.88}%
+\contentsline {subsubsection}{Procedimiento de ejecución}{60}{section*.90}%
+\contentsline {subsubsection}{Resultados}{60}{section*.91}%
+\contentsline {section}{\numberline {7.2}Pruebas sobre prototipo físico}{62}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Movilidad y capacidad de superación de terreno del prototipo}{62}{subsection.7.2.1}%
+\contentsline {subsubsection}{Descripción de la prueba}{62}{section*.96}%
+\contentsline {paragraph}{Objetivos mínimos}{62}{section*.97}%
+\contentsline {subsubsection}{Criterios de aprobación}{63}{section*.98}%
+\contentsline {subsubsection}{Procedimiento de ejecución}{63}{section*.100}%
+\contentsline {subsubsection}{Resultados}{63}{section*.101}%
+\contentsline {subsection}{\numberline {7.2.2}Respuesta de velocidad y aceleración de la tracción}{64}{subsection.7.2.2}%
+\contentsline {subsubsection}{Descripción de la prueba}{64}{section*.104}%
+\contentsline {paragraph}{Objetivos mínimos}{65}{section*.105}%
+\contentsline {subsubsection}{Criterios de aprobación}{65}{section*.106}%
+\contentsline {subsubsection}{Procedimiento de ejecución}{66}{section*.108}%
+\contentsline {subsubsection}{Resultados}{66}{section*.109}%
+\contentsline {subsection}{\numberline {7.2.3}Desempeño cinemático de la torreta (cañón) del prototipo}{70}{subsection.7.2.3}%
+\contentsline {subsubsection}{Descripción de la prueba}{70}{section*.117}%
+\contentsline {paragraph}{Objetivos mínimos}{70}{section*.119}%
+\contentsline {subsubsection}{Criterios de aprobación}{71}{section*.120}%
+\contentsline {subsubsection}{Procedimiento de ejecución}{71}{section*.122}%
+\contentsline {subsubsection}{Resultados}{71}{section*.123}%
+\contentsline {subsection}{\numberline {7.2.4}Respuesta del lazo de seguimiento visual de la torreta}{73}{subsection.7.2.4}%
+\contentsline {subsubsection}{Descripción de la prueba}{73}{section*.130}%
+\contentsline {paragraph}{Objetivos mínimos}{74}{section*.132}%
+\contentsline {subsubsection}{Criterios de aprobación}{75}{section*.133}%
+\contentsline {subsubsection}{Procedimiento de ejecución}{75}{section*.135}%
+\contentsline {subsubsection}{Resultados}{75}{section*.136}%
+\contentsline {subsection}{\numberline {7.2.5}Capacidad de disparo sobre objetivo estacionario y en movimiento}{79}{subsection.7.2.5}%
+\contentsline {subsubsection}{Descripción de la prueba}{79}{section*.143}%
+\contentsline {paragraph}{Objetivos mínimos}{79}{section*.144}%
+\contentsline {subsubsection}{Criterios de aprobación}{79}{section*.145}%
+\contentsline {subsubsection}{Procedimiento de ejecución}{80}{section*.147}%
+\contentsline {subsubsection}{Resultados}{80}{section*.148}%
+\contentsline {chapter}{\numberline {8}Conclusiones}{83}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Conclusiones generales}{83}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Próximos pasos}{83}{section.8.2}%
+\contentsline {chapter}{\numberline {A}Anexo A: Fuentes del análisis de mercado}{85}{appendix.Alph1}%
+\contentsline {chapter}{Bibliografía}{87}{appendix*.153}%

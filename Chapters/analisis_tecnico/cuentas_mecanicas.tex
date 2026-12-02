@@ -1,0 +1,114 @@
+\section{Dimensionamiento mecánico}
+\label{sec:cuentas_mecanicas}
+
+Esta sección reúne las cuentas del prototipo construido y las de un modelo productivo. El prototipo es una prueba de concepto con chasis impreso. El modelo productivo lleva chasis y torreta de metal, engranajes metálicos y una escopeta semiautomática calibre 12. Las cifras son de tres clases: una prueba, la ficha de un componente, o una hipótesis de cálculo. Las hipótesis están en la Tabla~\ref{tab:hipotesis_cuentas}. Los $25\ \text{kg}$ de la selección de componentes son el requerimiento de diseño.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{7.4cm} p{5.5cm}}
+\toprule
+\textbf{Magnitud} & \textbf{Valor adoptado} \\
+\midrule
+Rendimiento de la correa de \textit{yaw} & $0{,}90$ \\
+Rendimiento del sinfín de \textit{pitch} & $0{,}40$ \\
+Rendimiento de la cadena de tracción & $0{,}95$ \\
+Coeficiente de rodadura & $0{,}03$ \\
+Aceleración de diseño en plano & $0{,}5\ \text{m/s}^{2}$ \\
+Cruce tangencial del dron & $10\ \text{m/s}$ a $20\ \text{m}$ \\
+Centro de masa del arma respecto del eje de \textit{pitch} & $0{,}15\ \text{m}$ \\
+Impulso de retroceso & $32\ \text{g}$ a $400\ \text{m/s}$, brazo $50\ \text{mm}$, $20\ \text{ms}$ \\
+\bottomrule
+\end{tabular}
+\caption{Hipótesis de las cuentas mecánicas. El coeficiente de rodadura se toma por encima del de un neumático sobre pavimento \citep{gillespie1992vehicle}. El rendimiento del sinfín es el de una relación alta \citep{budynas2015shigley}.}
+\label{tab:hipotesis_cuentas}
+\end{table}
+
+\subsection{Requerimientos y desempeño medido}
+
+La selección de componentes fija un robot de $60 \times 60 \times 60\ \text{cm}$, $25\ \text{kg}$, alcance de $50\ \text{m}$ y velocidad de $3\ \text{km/h}$, con ruedas de $0{,}25\ \text{m}$ de diámetro (Sección~\ref{sec:motores_traccion}). El objetivo de misión es un blanco de unos $45 \times 45\ \text{cm}$ a $20\ \text{m}$ (Sección~\ref{Objetivos particulares}).
+
+Lo medido queda por debajo de esa velocidad y separa los dos ejes de la torreta. El crucero en plano es de $0{,}45\ \text{m/s}$ ($1{,}62\ \text{km/h}$, 34,4 rpm de rueda), frente a $0{,}589\ \text{m/s}$ teóricos a 45 rpm (Sección~\ref{sec:prueba_velocidad}). En $7^\circ$ la velocidad media es de $0{,}30\ \text{m/s}$, y el prototipo supera obstáculos de $7\ \text{cm}$ (Sección~\ref{sec:prueba_movilidad}). A lazo abierto la torreta recorre el \textit{yaw} a $34{,}8\ \text{deg/s}$ y el \textit{pitch} a $7{,}3\ \text{deg/s}$ (Sección~\ref{sec:prueba_canon}). El disparo ensayado es el blanco de papel a $10\ \text{m}$ (Sección~\ref{sec:prueba_disparo}).
+
+El modelo productivo se dimensiona para la estructura de metal y el arma de calibre 12, y para el desempeño que la prueba de concepto no alcanza. En plano se mantiene el requerimiento de $3\ \text{km/h}$. En $7^\circ$ se pide no menos de $0{,}5\ \text{m/s}$, por encima de los $0{,}30\ \text{m/s}$ medidos. En la torreta se piden no menos de $30\ \text{deg/s}$ en los dos ejes. Con la hipótesis de cruce de la Tabla~\ref{tab:hipotesis_cuentas},
+\[
+\omega = \frac{v}{R} = \frac{10}{20} = 0{,}50\ \text{rad/s} \approx 29\ \text{deg/s}.
+\]
+El \textit{yaw} medido cubre esa tasa. El \textit{pitch}, a $7{,}3\ \text{deg/s}$, queda por debajo.
+
+\subsection{Cuentas del prototipo}
+
+La tracción usa dos motores PGM36-555, uno por lado. La cadena une la rueda delantera con la trasera de ese lado. La ficha da $24\ \text{kgf·cm}$ a 45 rpm y un máximo de $80\ \text{kgf·cm}$. Con $1\ \text{kgf·cm} = 0{,}0981\ \text{N·m}$,
+\[
+24\ \text{kgf·cm} = 2{,}35\ \text{N·m}, \qquad 80\ \text{kgf·cm} = 7{,}85\ \text{N·m}.
+\]
+El radio de la rueda es $r = 0{,}125\ \text{m}$. El empuje de los dos motores al par nominal es
+\[
+F = \frac{2T}{r} = \frac{2 \times 2{,}35}{0{,}125} = 37{,}6\ \text{N}.
+\]
+Sobre $25\ \text{kg}$ y $7^\circ$, la componente del peso es $mg\sin 7^\circ = 29{,}9\ \text{N}$. Con el coeficiente de la Tabla~\ref{tab:hipotesis_cuentas}, la rodadura suma $C_{rr} mg\cos 7^\circ = 7{,}3\ \text{N}$. La suma es $37{,}2\ \text{N}$, al nivel del empuje nominal. La pendiente medida a $0{,}30\ \text{m/s}$, por debajo del crucero de plano, es coherente con ese par. El crucero de $0{,}45\ \text{m/s}$ corresponde a 34,4 rpm, por debajo de las 45 rpm de la ficha. Al descontar el rendimiento de la cadena, el empuje baja a $35{,}7\ \text{N}$ y la pendiente queda apenas por encima del par nominal.
+
+A $3\ \text{km/h}$ ($0{,}833\ \text{m/s}$) la rueda gira a
+\[
+n = \frac{v}{\pi D} \times 60 = \frac{0{,}833}{\pi \cdot 0{,}25} \times 60 \approx 64\ \text{rpm}.
+\]
+La ficha da 45 rpm al par nominal y 58 rpm en vacío. Esas 58 rpm son $0{,}76\ \text{m/s}$ ($2{,}7\ \text{km/h}$). El requerimiento de $3\ \text{km/h}$ queda por encima del régimen en vacío del reductor.
+
+La torreta usa las reducciones de la Sección~\ref{sec:motores_traccion}. El par en el eje, con los rendimientos de la tabla, es
+\begin{align*}
+T_{\mathrm{yaw}} &= 0{,}6 \times 12{,}6 \times 0{,}90 = 6{,}8\ \text{N·m}, \\
+T_{\mathrm{pitch}} &= 1{,}2 \times 60 \times 0{,}40 = 29\ \text{N·m}.
+\end{align*}
+Con fricción de ese orden, un sinfín de una entrada y relación alta no se deja arrastrar desde el eje, y retiene el arma sin par del motor \citep{budynas2015shigley}. El par de eje es esta cuenta, no un ensayo de par sobre el prototipo.
+
+A las velocidades medidas, el régimen del motor es
+\begin{align*}
+n_{\mathrm{yaw}} &= 34{,}8\ \frac{\text{deg}}{\text{s}} \times \frac{60}{360} \times 12{,}6 = 73\ \text{rpm}, \\
+n_{\mathrm{pitch}} &= 7{,}3\ \frac{\text{deg}}{\text{s}} \times \frac{60}{360} \times 60 = 73\ \text{rpm}.
+\end{align*}
+Los dos motores quedan en el mismo régimen. La relación entre reducciones es $60/12{,}6 = 4{,}8$, y la relación entre las velocidades de eje es $34{,}8/7{,}3 = 4{,}8$. El \textit{pitch} es más lento porque la reducción es mayor.
+
+\subsection{Estimación del modelo productivo}
+
+La masa se arma por subsistemas en la Tabla~\ref{tab:masa_productivo}. El tubo de $30 \times 30 \times 1{,}5\ \text{mm}$ tiene sección $30^{2} - 27^{2} = 171\ \text{mm}^{2}$. Con densidad $7{,}85\ \text{g/cm}^{3}$ pesa $1{,}34\ \text{kg/m}$, y $8\ \text{m}$ pesan $10{,}7\ \text{kg}$. La escopeta de referencia es una semiautomática calibre 12 de la clase 1301 Tactical, con peso medio de 6,7 lb ($3{,}0\ \text{kg}$) en vacío \citep{beretta2015catalog}. Cinco cartuchos de $45\ \text{g}$ suman $0{,}2\ \text{kg}$. La suma de la tabla es $38{,}9\ \text{kg}$.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{7.6cm} p{1.6cm} p{2.0cm}}
+\toprule
+\textbf{Subsistema} & \textbf{Masa [kg]} & \textbf{Base} \\
+\midrule
+Tubo de acero del chasis, $8\ \text{m}$ & 10,7 & sección \\
+Placas, cadena, rulemanes y tornillería & 6,0 & hipótesis \\
+Torreta metálica y engranajes, sin el arma & 4,0 & hipótesis \\
+Escopeta semiautomática calibre 12, en vacío & 3,0 & ficha \\
+Cinco cartuchos de $45\ \text{g}$ & 0,2 & hipótesis \\
+Dos baterías de gel, $2{,}5\ \text{kg}$ cada una & 5,0 & hipótesis \\
+Cuatro ruedas de $1{,}5\ \text{kg}$ & 6,0 & hipótesis \\
+Cómputo, LiDAR y accionamientos & 4,0 & hipótesis \\
+\midrule
+Total & 38,9 & estimación \\
+\bottomrule
+\end{tabular}
+\caption{Presupuesto de masa del modelo productivo. La suma es una estimación por subsistemas.}
+\label{tab:masa_productivo}
+\end{table}
+
+Con $m = 38{,}9\ \text{kg}$, dos motores y el rendimiento de la cadena, el par que se pide a la salida de cada motor es
+\[
+T = \frac{r}{n\,\eta}\left(mg\sin\theta + C_{rr} mg\cos\theta + ma\right),
+\]
+con $n = 2$ y $\eta = 0{,}95$. En plano, a $3\ \text{km/h}$ y con la aceleración de la tabla, la fuerza es $30{,}9\ \text{N}$ y el par por motor es $2{,}0\ \text{N·m}$, a 64 rpm de rueda. El par nominal actual, $2{,}35\ \text{N·m}$, cubre esa cifra. El régimen no: 64 rpm superan las 58 rpm en vacío de la ficha. En $7^\circ$, a $0{,}5\ \text{m/s}$ y sin acelerar, la fuerza es $57{,}9\ \text{N}$ y el par por motor es $3{,}8\ \text{N·m}$, a 38 rpm. Ese régimen entra en las 45 rpm nominales, y el par no: $3{,}8\ \text{N·m}$ supera los $2{,}35\ \text{N·m}$ de la ficha. El máximo de $7{,}85\ \text{N·m}$ lo cubriría en la corriente de pérdida de la ficha, que no es un régimen de marcha. Hace falta un par continuo de unos $3{,}8\ \text{N·m}$ por lado, a no menos de 64 rpm de rueda para los $3\ \text{km/h}$.
+
+En la torreta, el arma cargada pesa $3{,}2\ \text{kg}$. Con el centro de masa de la tabla, el par estático sobre el \textit{pitch} es
+\[
+T = mgd = 3{,}2 \times 9{,}81 \times 0{,}15 = 4{,}7\ \text{N·m}.
+\]
+Los $29\ \text{N·m}$ de la cuenta del sinfín lo retienen. El retroceso es otro orden. Con las hipótesis de la tabla, el impulso es $0{,}032 \times 400 = 12{,}8\ \text{N·s}$. A $50\ \text{mm}$ del eje son $0{,}64\ \text{N·m·s}$, y en $20\ \text{ms}$ el par medio es de $32\ \text{N·m}$, del orden de los $29\ \text{N·m}$ del eje. El peso del arma no dimensiona el \textit{pitch}. Lo dimensionan el golpe del disparo y la velocidad.
+
+Para llevar el \textit{pitch} de $7{,}3$ a $30\ \text{deg/s}$ con la relación $60:1$, el motor pasa de 73 rpm a
+\[
+n = 30\ \frac{\text{deg}}{\text{s}} \times \frac{60}{360} \times 60 = 300\ \text{rpm}.
+\]
+A esas revoluciones un paso a paso de $1{,}2\ \text{N·m}$ ya no entrega el par de retención. La alternativa es bajar la relación, y con ella la retención del sinfín. El \textit{yaw}, con $12{,}6:1$, ya midió $34{,}8\ \text{deg/s}$: cubre los $30\ \text{deg/s}$ pedidos y los $29\ \text{deg/s}$ del cruce a $20\ \text{m}$. A $30\ \text{deg/s}$ su motor queda en 63 rpm, por debajo de las 73 rpm del ensayo.

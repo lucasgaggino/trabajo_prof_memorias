@@ -1,0 +1,97 @@
+\subsection{Detección de drones en video simulado}
+\label{sec:prueba_yolo}
+
+\subsubsection{Descripción de la prueba}
+
+Esta prueba mide la transferencia del YOLO26s de la Sección~\ref{sec:analisis_detector} a un video renderizado en UE5. El modelo se entrenó con fotografías reales de aves, drones, cometas y aviones. El video pinta el dron de verde sobre cielo. La referencia de posición es la segmentación por color de ese verde, en el espacio HSV, y no una etiqueta trazada a mano. Un cuadro de cielo vacío no cuenta como falso negativo: el falso negativo es un cuadro con mancha de color y sin detección de la clase \texttt{drone}. Una detección de ave, cometa o avión sobre el cielo cuenta como falso positivo de otra clase.
+
+La asociación entre la caja del detector y la mancha de color usa la distancia entre centros, con umbral del 4\% de la diagonal del cuadro. A $1920 \times 1080$ esa diagonal da un umbral de $88\ \text{px}$. La máscara de color se dilata $15 \times 15\ \text{px}$ e infla la caja, de modo que la intersección sobre unión queda como medida secundaria. La confianza mínima de la inferencia es $0{,}20$. La red ve la entrada de entrenamiento, de $640\ \text{px}$.
+
+\paragraph{Objetivos mínimos}
+\begin{itemize}
+    \item Detectar la clase \texttt{drone} sobre el render, con la precisión y el \textit{recall} exigidos.
+    \item Mantener el centro de la caja junto a la referencia de color.
+    \item Correr la inferencia dentro del período de un cuadro a $30\ \text{Hz}$.
+\end{itemize}
+
+\subsubsection{Criterios de aprobación}
+
+La Tabla~\ref{tab:criterios_prueba_yolo} resume las métricas evaluadas y el umbral de aprobación de cada una. El umbral de centro es el de asociación de la propia prueba.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{8.8cm} p{4.1cm}}
+\toprule
+\textbf{Métrica} & \textbf{Criterio de aprobación} \\
+\midrule
+Precisión de la clase \texttt{drone} & $\geq 0{,}90$ \\
+\textit{Recall} de la clase \texttt{drone} & $\geq 0{,}70$ \\
+Error medio de centro respecto de la referencia de color & $\leq 88\ \text{px}$ \\
+Latencia media de inferencia & $\leq 33\ \text{ms}$ \\
+\bottomrule
+\end{tabular}
+\caption{Criterios de aprobación de la detección sobre video simulado.}
+\label{tab:criterios_prueba_yolo}
+\end{table}
+
+\subsubsection{Procedimiento de ejecución}
+
+\begin{enumerate}
+    \item Cargar el checkpoint de YOLO26s ajustado sobre las fotografías reales.
+    \item Tomar el video de UE5 desde $t = 3\ \text{s}$, a $1920 \times 1080$ y $30\ \text{Hz}$.
+    \item Extraer 43 cuadros con semilla 42.
+    \item Segmentar el verde como referencia de posición, sin recolorizar el cuadro que entra a la red.
+    \item Correr la inferencia de la clase \texttt{drone} con confianza mínima $0{,}20$.
+    \item Asociar centros con el umbral del 4\% de la diagonal y contabilizar aciertos, falsos positivos y falsos negativos.
+\end{enumerate}
+
+\subsubsection{Resultados}
+
+La Tabla~\ref{tab:resultados_prueba_yolo} presenta los valores medidos. Sobre 43 cuadros hubo 18 verdaderos positivos, 0 falsos positivos y 5 falsos negativos. Ningún cuadro aportó una detección de ave, cometa o avión.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{8.8cm} p{2.2cm} p{2.8cm}}
+\toprule
+\textbf{Métrica} & \textbf{Resultado} & \textbf{Cumple} \\
+\midrule
+Precisión de la clase \texttt{drone} & 1,00 & Sí \\
+\textit{Recall} de la clase \texttt{drone} & 0,78 & Sí \\
+Error medio de centro [px] & 3,6 & Sí \\
+Latencia media de inferencia [ms] & 18,6 & Sí \\
+\bottomrule
+\end{tabular}
+\caption{Resultados de la detección de la clase \texttt{drone} sobre el video simulado.}
+\label{tab:resultados_prueba_yolo}
+\end{table}
+
+La precisión es $1{,}00$ y el \textit{recall}, $0{,}78$. El F1, media armónica de ambas, es $0{,}88$. La intersección sobre unión media de los aciertos es $0{,}72$; esa cifra queda por debajo de lo que sugiere el error de centro porque la caja de color está dilatada. El error medio de centro es de $3{,}6\ \text{px}$, dentro del umbral de $88\ \text{px}$. La latencia media es de $18{,}6\ \text{ms}$ y el percentil 95, de $22{,}1\ \text{ms}$, ambos por debajo del período de $33\ \text{ms}$ de un cuadro a $30\ \text{Hz}$.
+
+La Figura~\ref{fig:prueba_yolo_overlay} es el cuadro de $t = 95{,}4\ \text{s}$. El dron ocupa una fracción chica del cielo, cerca del centro, y no hay otros objetos. La caja del detector y la de la referencia de color caen sobre el mismo cuerpo. La etiqueta lee \texttt{drone} con confianza $0{,}80$. Ese cuadro es un acierto: el error de centro ahí es de $7{,}4\ \text{px}$, el segundo más alto de la serie. El verde claro se pasó a negro solo en la figura, para separar la silueta del cielo. Las métricas se calcularon sobre el cuadro original.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_yolo_overlay.png}
+\caption{Cuadro de $t = 95{,}4\ \text{s}$ del video de UE5. La caja de la clase \texttt{drone} y la referencia de color coinciden sobre la silueta. La confianza de esa detección es $0{,}80$.}
+\label{fig:prueba_yolo_overlay}
+\end{figure}
+
+La Figura~\ref{fig:prueba_yolo_metricas} separa las dos tasas que el F1 resume. La precisión llega a $1{,}00$: las 18 detecciones aceptadas corresponden a un dron y no aparece una ave, una cometa ni un avión. El \textit{recall} queda en $0{,}78$ porque 5 de los cuadros con mancha de color no tuvieron detección. El F1, en $0{,}88$, se acerca más al \textit{recall}: la media armónica castiga la menor de las dos cifras, y acá la menor es la cobertura, no la pureza de las detecciones.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.82\textwidth]{Figures/prueba_yolo_metricas.png}
+\caption{Precisión, \textit{recall} y F1 de la clase \texttt{drone} frente a la referencia de color, sobre 43 cuadros. La precisión en $1{,}00$ y el \textit{recall} en $0{,}78$ dejan el F1 en $0{,}88$.}
+\label{fig:prueba_yolo_metricas}
+\end{figure}
+
+La Figura~\ref{fig:prueba_yolo_error} junta solo los 18 aciertos. El pico aislado es de $10{,}1\ \text{px}$ en $t = 22{,}2\ \text{s}$. El cuadro de la Figura~\ref{fig:prueba_yolo_overlay} es el pico siguiente, de $7{,}4\ \text{px}$. El resto de los aciertos queda por debajo de $6\ \text{px}$, y cinco de ellos por debajo de $2\ \text{px}$. Los cortes de la línea son muestras del sorteo sin par asociado: cielo vacío o uno de los cinco falsos negativos. Esos cuadros no entran en la media. Ningún pico se acerca al umbral de $88\ \text{px}$ con el que se acepta un acierto.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_yolo_error.png}
+\caption{Error de centro de los 18 aciertos. El máximo es de $10{,}1\ \text{px}$ en $t = 22{,}2\ \text{s}$ y la media, de $3{,}6\ \text{px}$. Los huecos son muestras sin par, no tramos medidos.}
+\label{fig:prueba_yolo_error}
+\end{figure}

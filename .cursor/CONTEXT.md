@@ -13,7 +13,7 @@ Documento de referencia para agentes. Describe el alcance, la estructura y las c
 | **T�tulo** | Integraci�n de T�cnicas de Visi�n Computacional y Aprendizaje Autom�tico en un Robot Militar para la Identificaci�n y Eliminaci�n Eficiente de Objetivos |
 | **Autores** | Lucas Mart�n Gaggino, Tom�s Jes�s Contessi |
 | **Tutor** | Federico G. Zacchigna |
-| **Lugar y fecha** | Ciudad de Buenos Aires, Agosto de 2025 (`portada.tex`) |
+| **Lugar y fecha** | Ciudad de Buenos Aires, Diembre de 2026 (`portada.tex`) |
 | **Palabras clave** | Sistemas Embebidos, Internet de las Cosas, Inteligencia Artificial |
 
 ---
@@ -121,6 +121,7 @@ Estados principales: `STARTING`, `SENTINEL`, `TRACKING`, `TRACK_N_KILL`, `NAVIGA
 | `prueba_path_planning_virtual.tex` | Planificaci�n de trayectorias A* |
 | `prueba_localizacion_virtual.tex` | Localizaci�n global bajo ruido GPS |
 | `prueba_fsm_evento_dinamico_virtual.tex` | FSM ante eventos din�micos |
+| `prueba_deteccion_yolo_virtual.tex` | Detección YOLO sobre video UE5 |
 
 Orquestadas desde `Chapters/pruebas_y_resultados/resultados_virtual.tex`.
 
@@ -130,9 +131,7 @@ Orquestadas desde `Chapters/pruebas_y_resultados/resultados_virtual.tex`.
 |---------|--------|
 | `prueba_movilidad_prototipo.tex` | Movilidad y superaci�n de terreno |
 | `prueba_canon_prototipo.tex` | Desempe�o cinem�tico de torreta/ca��n |
-| `prueba_trackeo_prototipo.tex` | Seguimiento de objetivos |
 | `prueba_disparo_prototipo.tex` | Efectividad de neutralizaci�n |
-| `prueba_trackeo_multiple_disparo.tex` | Trackeo m�ltiple y disparo |
 
 ### Scripts Python
 

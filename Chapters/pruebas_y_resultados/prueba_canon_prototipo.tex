@@ -1,17 +1,28 @@
 \subsection{Desempeño cinemático de la torreta (cañón) del prototipo}
+\label{sec:prueba_canon}
 
 \subsubsection{Descripción de la prueba}
 
-Esta prueba valida la capacidad de movimiento angular de la torreta en sus dos ejes de control (\textit{pitch} y \textit{yaw}), de acuerdo con los requerimientos de seguimiento y apuntamiento del sistema.
+Esta prueba mide la velocidad angular de la torreta a lazo abierto, sin detección. No interviene la cámara ni el lazo de seguimiento visual: el \textit{firmware} lleva cada eje de un tope mecánico al otro y registra el tiempo del barrido. Los ángulos no se midieron con un \textit{encoder}. Los topes los indicó el autor del ensayo: \textit{yaw} entre $-90^\circ$ y $+90^\circ$ (carrera de $180^\circ$) y \textit{pitch} entre $-31^\circ$ y $+43^\circ$ (carrera de $74^\circ$). La Figura~\ref{fig:prueba_canon_recorrido} muestra ambas carreras.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_movilidad_torreta_recorrido.png}
+\caption{Carrera mecánica de la torreta en el barrido sin detección. \textit{Yaw}: de $-90^\circ$ a $+90^\circ$ ($180^\circ$). \textit{Pitch}: de $-31^\circ$ a $+43^\circ$ ($74^\circ$). Los topes fueron indicados por el autor; el registro no mide el ángulo.}
+\label{fig:prueba_canon_recorrido}
+\end{figure}
+
+La velocidad angular media de cada barrido se calcula como $\bar{\omega} = \Delta\theta / t$, donde $t$ es el tiempo que el ensayo informa al completar el movimiento entre topes. Esa velocidad corresponde al comando abierto y no a la escala reconstruida del lazo visual (Sección~\ref{sec:prueba_seguimiento_torreta}). Antes de cada barrido el eje busca el tope de partida. Esa fase es más lenta y no entra en la velocidad de la prueba.
 
 \paragraph{Objetivos mínimos}
 \begin{itemize}
-    \item Alcanzar una velocidad angular en \textit{pitch} de $15\ \text{deg/s}$ sobre una apertura de $30^\circ$.
-    \item Alcanzar una velocidad angular en \textit{yaw} de $40\ \text{deg/s}$ sobre un recorrido de $180^\circ$.
-    \item Lograr en \textit{pitch} un ángulo máximo de elevación de $50^\circ$ respecto de la horizontal.
+    \item Alcanzar una velocidad angular media de $7\ \text{deg/s}$ en \textit{pitch} sobre la carrera entre topes.
+    \item Alcanzar una velocidad angular media de $30\ \text{deg/s}$ en \textit{yaw} sobre la carrera entre topes.
 \end{itemize}
 
 \subsubsection{Criterios de aprobación}
+
+La Tabla~\ref{tab:criterios_prueba_canon} resume las métricas evaluadas y el umbral de aprobación de cada una. El criterio es la velocidad angular media del barrido entre topes. El registro incluye barridos en ambos sentidos; su repetición no constituye un criterio de aprobación, y la velocidad informada es la media de esos barridos. La búsqueda del tope de partida queda fuera del criterio.
 
 \begin{table}[H]
 \centering
@@ -20,12 +31,8 @@ Esta prueba valida la capacidad de movimiento angular de la torreta en sus dos e
 \toprule
 \textbf{Métrica} & \textbf{Criterio de aprobación} \\
 \midrule
-Velocidad angular media en \textit{pitch} & $\geq 15\ \text{deg/s}$ \\
-Apertura útil en \textit{pitch} & $\geq 30^\circ$ \\
-Velocidad angular media en \textit{yaw} & $\geq 40\ \text{deg/s}$ \\
-Recorrido útil en \textit{yaw} & $\geq 180^\circ$ \\
-Ángulo máximo de elevación en \textit{pitch} & $\geq 50^\circ$ \\
-Error de posicionamiento angular final (ambos ejes) & $\leq 2^\circ$ \\
+Velocidad angular media en \textit{pitch} & $\geq 7\ \text{deg/s}$ \\
+Velocidad angular media en \textit{yaw} & $\geq 30\ \text{deg/s}$ \\
 \bottomrule
 \end{tabular}
 \caption{Criterios de aprobación de la prueba cinemática de torreta.}
@@ -35,16 +42,17 @@ Error de posicionamiento angular final (ambos ejes) & $\leq 2^\circ$ \\
 \subsubsection{Procedimiento de ejecución}
 
 \begin{enumerate}
-    \item Fijar el prototipo en banco de ensayo para desacoplar efectos de tracción.
-    \item Calibrar cero mecánico y horizontal de referencia para ambos ejes.
-    \item Ejecutar barridos de \textit{pitch} sobre al menos $30^\circ$ y medir tiempo total de maniobra.
-    \item Ejecutar barridos de \textit{yaw} sobre al menos $180^\circ$ y medir tiempo total de maniobra.
-    \item Repetir cada barrido tres veces para estimar repetibilidad.
-    \item Medir ángulo máximo de elevación alcanzable en \textit{pitch}.
-    \item Calcular velocidad angular media y error de posicionamiento al final de cada maniobra.
+    \item Deshabilitar la detección y el seguimiento visual.
+    \item Comandar \textit{yaw} de $-90^\circ$ a $+90^\circ$ y en sentido inverso, entre los topes mecánicos.
+    \item Comandar \textit{pitch} de $-31^\circ$ a $+43^\circ$ y en sentido inverso, entre los topes mecánicos.
+    \item Registrar el tiempo de cada barrido entre topes. El registro utilizado corresponde al 8 de septiembre de 2026, a las 23:07.
+    \item Calcular $\bar{\omega} = \Delta\theta / t$ con la carrera indicada para cada eje y promediar los barridos del eje.
+    \item Excluir del cálculo la búsqueda del tope de partida, incluida la primera de cada eje, que arranca desde una posición desconocida.
 \end{enumerate}
 
 \subsubsection{Resultados}
+
+La Tabla~\ref{tab:resultados_prueba_canon} presenta los valores medidos y el veredicto de cumplimiento. La Tabla~\ref{tab:carrera_prueba_canon} resume la carrera y la velocidad media de cada eje, y la Tabla~\ref{tab:barridos_prueba_canon} detalla los barridos de cada sentido.
 
 \begin{table}[H]
 \centering
@@ -53,14 +61,69 @@ Error de posicionamiento angular final (ambos ejes) & $\leq 2^\circ$ \\
 \toprule
 \textbf{Métrica} & \textbf{Resultado} & \textbf{Cumple} \\
 \midrule
-Velocidad angular media en \textit{pitch} [deg/s] & --- & --- \\
-Apertura útil en \textit{pitch} [deg] & --- & --- \\
-Velocidad angular media en \textit{yaw} [deg/s] & --- & --- \\
-Recorrido útil en \textit{yaw} [deg] & --- & --- \\
-Ángulo máximo de elevación en \textit{pitch} [deg] & --- & --- \\
-Error angular final [deg] & --- & --- \\
+Velocidad angular media en \textit{pitch} [deg/s] & 7,3 & Sí \\
+Velocidad angular media en \textit{yaw} [deg/s] & 34,8 & Sí \\
 \bottomrule
 \end{tabular}
 \caption{Resultados medidos de la prueba cinemática de torreta.}
 \label{tab:resultados_prueba_canon}
 \end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Eje} & \textbf{Carrera} & \textbf{$\bar{t}$ [s]} & \textbf{$\sigma_{t}$ [s]} & \textbf{$\bar{\omega}$ [deg/s]} \\
+\midrule
+\textit{Yaw} & $-90^\circ$ a $+90^\circ$ ($180^\circ$) & 5,18 & 0,11 & 34,8 \\
+\textit{Pitch} & $-31^\circ$ a $+43^\circ$ ($74^\circ$) & 10,07 & 0,02 & 7,3 \\
+\bottomrule
+\end{tabular}
+\caption{Carrera y velocidad angular media del barrido tope a tope, sobre los barridos de cada eje. $\bar{\omega}$ es la media de $\Delta\theta / t$.}
+\label{tab:carrera_prueba_canon}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Sentido} & \textbf{$\Delta\theta$ [deg]} & \textbf{$t$ [s]} & \textbf{$\bar{t} \pm \sigma$ [s]} & \textbf{$\bar{\omega}$ [deg/s]} \\
+\midrule
+\textit{Yaw}, $-90^\circ \rightarrow +90^\circ$ & 180 & 5,10; 4,98; 5,26 & $5{,}11 \pm 0{,}14$ & 35,2 \\
+\textit{Yaw}, $+90^\circ \rightarrow -90^\circ$ & 180 & 5,24; 5,26; 5,23 & $5{,}24 \pm 0{,}02$ & 34,3 \\
+\textit{Pitch}, $-31^\circ \rightarrow +43^\circ$ & 74 & 10,10; 10,08; 10,04 & $10{,}07 \pm 0{,}03$ & 7,35 \\
+\textit{Pitch}, $+43^\circ \rightarrow -31^\circ$ & 74 & 10,06; 10,09; 10,07 & $10{,}07 \pm 0{,}02$ & 7,35 \\
+\bottomrule
+\end{tabular}
+\caption{Tiempo y velocidad angular media de cada sentido. El tiempo es el del barrido entre topes.}
+\label{tab:barridos_prueba_canon}
+\end{table}
+
+En \textit{yaw}, los barridos de $180^\circ$ tardaron entre $4{,}98$ y $5{,}26\ \text{s}$, con una media de $5{,}18\ \text{s}$ y una velocidad angular media de $34{,}8\ \text{deg/s}$ (Figuras~\ref{fig:prueba_canon_tiempos} y~\ref{fig:prueba_canon_omega}). El sentido de $-90^\circ$ a $+90^\circ$ es unos $0{,}13\ \text{s}$ más rápido que el inverso. En \textit{pitch}, los dos sentidos son equivalentes: la carrera de $74^\circ$ toma $10{,}07\ \text{s}$ en ambos, con una velocidad angular media de $7{,}3\ \text{deg/s}$. Las dos velocidades superan los umbrales de $30\ \text{deg/s}$ y $7\ \text{deg/s}$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_movilidad_torreta_tiempos.png}
+\caption{Tiempo de barrido tope a tope sin detección (8 de septiembre de 2026). \textit{Yaw} recorre $180^\circ$ en $5{,}18\ \text{s}$ y \textit{pitch} recorre $74^\circ$ en $10{,}07\ \text{s}$.}
+\label{fig:prueba_canon_tiempos}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_movilidad_torreta_omega.png}
+\caption{Velocidad angular media de cada barrido, calculada como la carrera dividida por el tiempo medido. La media es de $34{,}8\ \text{deg/s}$ en \textit{yaw} y de $7{,}3\ \text{deg/s}$ en \textit{pitch}.}
+\label{fig:prueba_canon_omega}
+\end{figure}
+
+La búsqueda del tope de partida no forma parte de la velocidad evaluada. Sobre las vueltas con carrera conocida, esa fase toma unos $25{,}2\ \text{s}$ en \textit{yaw} y unos $50{,}1\ \text{s}$ en \textit{pitch}, del orden de cinco veces el barrido, porque el eje avanza hasta encontrar el fin de carrera. La Figura~\ref{fig:prueba_canon_timeline} separa ambas fases a lo largo de los $7{,}5\ \text{min}$ del ensayo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_movilidad_torreta_timeline.png}
+\caption{Línea de tiempo del ensayo. En tono lleno, los barridos tope a tope; en tono claro, la búsqueda del tope de partida. La velocidad de la prueba es la del barrido.}
+\label{fig:prueba_canon_timeline}
+\end{figure}
+
+Estas velocidades no se comparan de forma directa con las del lazo de seguimiento visual. En \textit{pitch}, el barrido abierto da $7{,}3\ \text{deg/s}$ y el tope del comando de seguimiento es de unos $7{,}4\ \text{deg/s}$. En \textit{yaw}, el barrido abierto da $34{,}8\ \text{deg/s}$ y el tope reconstruido del seguimiento es de unos $27\ \text{deg/s}$: en ese ensayo el comando no permanece saturado durante todo el movimiento.

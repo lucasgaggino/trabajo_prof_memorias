@@ -1,18 +1,23 @@
 \subsection{Conmutación de estado FSM ante evento dinámico}
+\label{sec:prueba_fsm}
 
 \subsubsection{Descripción de la prueba}
 
-Esta prueba valida el comportamiento del autómata de estados finitos (FSM) del sistema ante la irrupción de un objetivo dinámico durante una misión de navegación activa. El robot navega en estado \texttt{NAVIGATING} y un objetivo cruza su trayectoria; el sistema debe transitar a \texttt{TRACKING}, detener el avance y, al finalizar el evento, retomar \texttt{NAVIGATING} desde el punto de interrupción con orientación correcta. Se evalúan la rapidez de reacción, la correctitud de cada transición y la ausencia de transiciones espurias.
+Esta prueba evalúa la FSM de Protector cuando un objetivo cruza la trayectoria durante la navegación. No es una corrida en vivo del entorno de UE5: es una simulación en Python de los predicados de la máquina de estados, sobre el mapa estático de MissionA y con pose conocida. El robot avanza a $0{,}45\ \text{m/s}$ en \texttt{NAVIGATING}. El cruce se fuerza dentro del campo de visión horizontal, de $78{,}8^\circ$, sin esperar el barrido de la torreta. El blanco permanece $2{,}5\ \text{s}$ a la vista y después se retira.
+
+Al detectarlo, la transición \texttt{nav\_2\_track} guarda el estado interrumpido y pasa a \texttt{TRACKING}. El navegador pasa a \texttt{idle()}: el comando de avance queda en cero y el chasis frena a $1{,}5\ \text{m/s}^{2}$. Si el recuadro del blanco cubre el punto de mira, el autómata entra en \texttt{TRACK\_N\_KILL}; el chasis sigue detenido y solo se mueve la torreta. La visión no publica un cuadro vacío al retirar el objetivo: la cola queda vacía y la pérdida se declara cuando la memoria del \textit{tracker}, de 100 muestras, se llena con el mismo comando. El bucle corre a $20\ \text{Hz}$, de modo que esa memoria equivale a $5{,}00\ \text{s}$. Recién entonces \texttt{track\_2\_nav} devuelve el control a \texttt{NAVIGATING}, porque el estado interrumpido era la navegación. Los estados y esas transiciones son los de la Figura~\ref{fig:maquina_de_estados}.
 
 \paragraph{Objetivos mínimos}
 \begin{itemize}
-    \item Verificar la transición \texttt{NAVIGATING} $\to$ \texttt{TRACKING} dentro del tiempo admisible tras detección del objetivo.
-    \item Verificar la transición \texttt{TRACKING} $\to$ \texttt{NAVIGATING} al finalizar el evento dinámico.
+    \item Verificar la transición \texttt{NAVIGATING} $\to$ \texttt{TRACKING} dentro del tiempo admisible tras la detección del objetivo, y la detención del avance.
+    \item Verificar el retorno a \texttt{NAVIGATING} al finalizar el evento.
     \item Comprobar que no se producen transiciones espurias en ausencia de evento.
-    \item Evaluar la calidad de la reanudación de misión en términos de orientación y distancia al waypoint.
+    \item Evaluar la reanudación por la distancia al punto de detención y por el error de orientación.
 \end{itemize}
 
 \subsubsection{Criterios de aprobación}
+
+La Tabla~\ref{tab:criterios_prueba_fsm} resume las métricas evaluadas y el umbral de aprobación de cada una.
 
 \begin{table}[H]
 \centering
@@ -24,7 +29,7 @@ Esta prueba valida el comportamiento del autómata de estados finitos (FSM) del 
 Tiempo de reacción ante cruce de objetivo (detección a detención) & $\leq 1{,}5\ \text{s}$ \\
 Avance residual luego de detectar objetivo en cruce & $\leq 0{,}50\ \text{m}$ \\
 Tiempo hasta retomar estado \texttt{NAVIGATING} tras finalizar evento & $\leq 3{,}0\ \text{s}$ \\
-Distancia al waypoint de reanudación respecto al punto de detención & $\leq 1{,}0\ \text{m}$ \\
+Distancia al punto de paso de reanudación respecto al punto de detención & $\leq 1{,}0\ \text{m}$ \\
 Error de orientación al retomar marcha respecto al \textit{heading} previo & $\leq 5^\circ$ \\
 Transiciones de estado espurias (en ausencia de evento real) & 0 eventos \\
 \bottomrule
@@ -36,17 +41,19 @@ Transiciones de estado espurias (en ausencia de evento real) & 0 eventos \\
 \subsubsection{Procedimiento de ejecución}
 
 \begin{enumerate}
-    \item Configurar escenario virtual con trayectoria de navegación definida y punto de cruce de objetivo señalado.
-    \item Inicializar el robot en estado \texttt{NAVIGATING} con localización exacta y mapeo estático precargado.
-    \item Registrar el historial de estados del FSM, tiempos de transición y posición del robot a $\geq 20\ \text{Hz}$.
-    \item Forzar el cruce transversal de un objetivo en la trayectoria del robot en el punto señalado.
-    \item Registrar el instante de detección, el instante de detención y el avance residual entre ambos.
-    \item Al retirar el objetivo del campo visual, registrar el instante de transición a \texttt{NAVIGATING}.
-    \item Medir la distancia entre la posición de detención y el waypoint de reanudación, y el error de orientación al retomar marcha.
-    \item Repetir el ensayo cinco veces para evaluar repetibilidad; en al menos dos corridas adicionales sin evento para verificar ausencia de transiciones espurias.
+    \item Cargar el mapa estático de MissionA con pose conocida. La velocidad es de $0{,}45\ \text{m/s}$ y el frenado, de $1{,}5\ \text{m/s}^{2}$ al pasar a \texttt{idle()}.
+    \item Inicializar el robot en \texttt{NAVIGATING}.
+    \item Registrar el historial de estados, los tiempos de transición y la posición a $20\ \text{Hz}$.
+    \item Forzar un cruce transversal dentro del campo de visión y mantener el blanco $2{,}5\ \text{s}$.
+    \item Registrar el instante de detección, el de detención y el avance residual entre ambos.
+    \item Retirar el objetivo y registrar el instante en que la FSM vuelve a \texttt{NAVIGATING}.
+    \item Medir la distancia entre la detención y el punto de reanudación, y el error de orientación al retomar la marcha.
+    \item Ejecutar cinco corridas con el cruce y dos corridas sin evento. En estas últimas se cuentan las transiciones espurias.
 \end{enumerate}
 
 \subsubsection{Resultados}
+
+La Tabla~\ref{tab:resultados_prueba_fsm} presenta la mediana de las cinco corridas con evento. En las cinco el resultado coincidió, de modo que la mediana es el valor de cada corrida. Las dos corridas sin evento aportan el recuento de transiciones espurias.
 
 \begin{table}[H]
 \centering
@@ -55,14 +62,30 @@ Transiciones de estado espurias (en ausencia de evento real) & 0 eventos \\
 \toprule
 \textbf{Métrica} & \textbf{Resultado} & \textbf{Cumple} \\
 \midrule
-Tiempo de reacción detección--detención [s] & --- & --- \\
-Avance residual post-detección [m] & --- & --- \\
-Tiempo hasta retomar \texttt{NAVIGATING} [s] & --- & --- \\
-Distancia al waypoint de reanudación [m] & --- & --- \\
-Error de orientación al retomar marcha [deg] & --- & --- \\
-Transiciones espurias [\#] & --- & --- \\
+Tiempo de reacción detección--detención [s] & 0,25 & Sí \\
+Avance residual post-detección [m] & 0,06 & Sí \\
+Tiempo hasta retomar \texttt{NAVIGATING} [s] & 4,90 & No \\
+Distancia al punto de reanudación [m] & 0,00 & Sí \\
+Error de orientación al retomar marcha [deg] & 0,0 & Sí \\
+Transiciones espurias [\#] & 0 & Sí \\
 \bottomrule
 \end{tabular}
-\caption{Resultados medidos de la prueba de conmutación FSM ante evento dinámico.}
+\caption{Resultados medidos de la prueba de conmutación FSM ante evento dinámico. El tiempo de retorno es la mediana de las cinco corridas con evento.}
 \label{tab:resultados_prueba_fsm}
 \end{table}
+
+La detección pasa a \texttt{TRACKING} en el mismo ciclo de visión y el chasis recibe \texttt{idle()} en el ciclo siguiente. El tiempo entre detección y detención fue de $0{,}25\ \text{s}$, con un avance residual de $0{,}06\ \text{m}$. El retorno a \texttt{NAVIGATING} tardó $4{,}90\ \text{s}$ desde que se retiró el blanco y no cumple el umbral de $3{,}0\ \text{s}$. Ese tiempo es el de la memoria del \textit{tracker}: 100 muestras a $20\ \text{Hz}$ son $5{,}00\ \text{s}$ desde que la cola queda vacía hasta declarar la pérdida. El criterio de $3{,}0\ \text{s}$ exigiría una memoria más corta o una detección de cuadro vacío. La distancia entre detención y reanudación fue de $0{,}00\ \text{m}$ y el error de orientación, de $0{,}0^\circ$, porque \texttt{idle()} anula también la velocidad de giro del chasis. En las dos corridas sin evento la FSM permaneció en \texttt{NAVIGATING} y no hubo transiciones espurias. Las Figuras~\ref{fig:prueba_fsm_trayectoria} y~\ref{fig:prueba_fsm_timeline} muestran el recorrido y el historial de la corrida E1.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_fsm_trayectoria.png}
+\caption{Recorrido en \texttt{NAVIGATING} sobre MissionA, corrida E1. El objetivo cruza en el punto marcado; el chasis se detiene y reanuda la marcha en el mismo punto. El tramo planificado más allá de la detención queda interrumpido durante el evento.}
+\label{fig:prueba_fsm_trayectoria}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/prueba_fsm_timeline.png}
+\caption{Historial de estados de la corrida E1. \texttt{NAVIGATING} pasa a \texttt{TRACKING} y de inmediato a \texttt{TRACK\_N\_KILL} al centrar el blanco. La vuelta a \texttt{NAVIGATING} ocurre $4{,}90\ \text{s}$ después de retirar el objetivo.}
+\label{fig:prueba_fsm_timeline}
+\end{figure}

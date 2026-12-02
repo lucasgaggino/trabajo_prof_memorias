@@ -1,28 +1,29 @@
 \section{Pruebas en simulación}
 
-Las pruebas en simulación se ejecutan en el entorno virtual desarrollado en Unreal Engine 5, con sensores y dinámica equivalentes al sistema propuesto. Esta instancia permite validar desempeño de navegación y percepción en condiciones controladas antes de la campaña experimental sobre hardware.
+Las pruebas en simulación validan el desempeño de navegación y percepción antes de la campaña experimental sobre el prototipo. El mapeo con LiDAR, la planificación de trayectoria y la localización global se calculan sobre la grilla de ocupación del escenario MissionA. En el mapeo y en la planificación la pose es conocida; en la localización se estima a partir de un GPS simulado y de la odometría. La conmutación de la FSM ante un evento dinámico se simula en Python sobre ese mapa, con pose conocida. La detección por red neuronal se evalúa sobre un video del mismo entorno, con el detector entrenado en fotografías reales.
 
 \subsection{Estructura de documentación de pruebas}
 
 Todas las pruebas de este capítulo siguen la misma estructura:
 \begin{itemize}
-    \item \textbf{Descripción de la prueba:} objetivo técnico y alcance.
-    \item \textbf{Criterios de aprobación:} umbrales mínimos de desempeño.
-    \item \textbf{Procedimiento de ejecución:} secuencia de pasos y parámetros de corrida.
-    \item \textbf{Resultados:} métricas medidas y veredicto de cumplimiento.
+    \item Descripción de la prueba: objetivo técnico y alcance.
+    \item Criterios de aprobación: umbrales mínimos de desempeño.
+    \item Procedimiento de ejecución: secuencia de pasos y parámetros de corrida.
+    \item Resultados: métricas medidas y veredicto de cumplimiento.
 \end{itemize}
 
 \input{Chapters/pruebas_y_resultados/prueba_slam_virtual}
 \input{Chapters/pruebas_y_resultados/prueba_path_planning_virtual}
 \input{Chapters/pruebas_y_resultados/prueba_localizacion_virtual}
 \input{Chapters/pruebas_y_resultados/prueba_fsm_evento_dinamico_virtual}
+\input{Chapters/pruebas_y_resultados/prueba_deteccion_yolo_virtual}
 
 \section{Pruebas sobre prototipo físico}
 
 Las siguientes pruebas se realizan sobre el prototipo físico para validar prestaciones mínimas de movilidad, desempeño cinemático de la torreta, capacidad de seguimiento de objetivos y efectividad de neutralización en escenarios controlados.
 
 \input{Chapters/pruebas_y_resultados/prueba_movilidad_prototipo}
+\input{Chapters/pruebas_y_resultados/prueba_velocidad_prototipo}
 \input{Chapters/pruebas_y_resultados/prueba_canon_prototipo}
-\input{Chapters/pruebas_y_resultados/prueba_trackeo_prototipo}
+\input{Chapters/pruebas_y_resultados/prueba_seguimiento_torreta_prototipo}
 \input{Chapters/pruebas_y_resultados/prueba_disparo_prototipo}
-\input{Chapters/pruebas_y_resultados/prueba_trackeo_multiple_disparo}
