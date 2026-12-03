@@ -29,7 +29,10 @@ La literatura de ingeniería describe estos sistemas, también llamados sistemas
 \section{Análisis de costos del prototipo}
 
 Para esta etapa se estimó el costo de los componentes principales del prototipo físico, cuyo detalle se presenta en la Tabla~\ref{tab:costos_prototipo}. El análisis se limita al prototipo actual y no incluye costos de ingeniería, mano de obra, integración ni escalado productivo.
-Para el costo de energía de impresión 3D se considera un consumo típico de una impresora de escritorio de modelado por deposición fundida, del inglés \textit{Fused Deposition Modeling} (FDM) (aproximadamente 165 W de potencia media en operación continua, equivalente a \$0{,}0164~ARS/s a tarifa residencial).
+
+La Tabla~\ref{tab:costos_prototipo} es el presupuesto escrito para la prueba de concepto, no el del modelo con escopeta. El efector de esa tabla es la marcadora de airsoft. El módulo de posicionamiento satelital tipo NEO-6M está costeado y no está integrado. El LiDAR está costeado; el mapeo informado es simulado y el chasis describe la abertura, no el sensor montado.
+
+Para el costo de energía de impresión 3D se considera una impresora de escritorio de modelado por deposición fundida, del inglés \textit{Fused Deposition Modeling} (FDM), a 165 W, equivalente a \$0{,}0246~ARS/s. En 40 h de operación ese consumo es 3.542 ARS.
 
 \begin{table}[H]
 \centering
@@ -38,22 +41,24 @@ Para el costo de energía de impresión 3D se considera un consumo típico de un
 \toprule
 \textbf{Componente} & \textbf{Cant.} & \textbf{Unitario (ARS)} & \textbf{Total (ARS)} \\
 \midrule
-Telémetro láser de largo alcance con interfaz digital y kit de envío internacional & 1 & 178.150 & 178.150 \\
-Escáner LiDAR 2D de 360° para mapeo y navegación (tipo Slamtec A1M8) & 1 & 280.000 & 280.000 \\
-Driver doble puente H para motores DC (tipo L298) & 2 & 3.332 & 6.664 \\
-Módulo GNSS/GPS de posicionamiento con antena activa (tipo NEO-6M) & 1 & 12.141 & 12.141 \\
-Marcadora neumática de baja energía para pruebas de puntería (plataforma airsoft) & 1 & 476.000 & 476.000 \\
-Batería sellada de gel 12 V 7 Ah para tracción y electrónica & 2 & 30.000 & 60.000 \\
-Conjunto de motores DC con reductora para tracción diferencial (kit x3) & 1 & 184.800 & 184.800 \\
-Motor paso a paso NEMA 23 con reductor para eje de torreta & 1 & 138.600 & 138.600 \\
-Microcontrolador de control embebido (formato Nano, MCU RP2040) & 1 & 150.000 & 150.000 \\
-Cámara USB HD para adquisición de video en tiempo real & 1 & 29.000 & 29.000 \\
-Kit de fijación mecánica (varillas roscadas, tuercas y arandelas) & 1 & 28.747 & 28.747 \\
-Filamento PLA para fabricación aditiva (bobinas de 1 kg) & 7 & 18.000 & 126.000 \\
-Rodamientos radiales sellados para ejes (pack x10, tipo 6202-2RS) & 1 & 24.000 & 24.000 \\
-Consumo eléctrico de impresión 3D (40 h de operación, Ender 3) & 1 & 656 & 656 \\
+Telémetro láser de largo alcance con interfaz digital y kit de envío internacional & 1 & 267.225 & 267.225 \\
+Escáner LiDAR 2D de 360° para mapeo y navegación (tipo Slamtec A1M8) & 1 & 420.000 & 420.000 \\
+Módulo puente H BTS7960 para los motores de tracción & 2 & 20.745 & 41.490 \\
+Módulo de posicionamiento satelital previsto y no integrado (tipo NEO-6M) & 1 & 18.212 & 18.212 \\
+Marcadora neumática de baja energía para pruebas de puntería (plataforma airsoft) & 1 & 714.000 & 714.000 \\
+Batería sellada de gel 12 V 7 Ah para tracción y electrónica & 2 & 45.000 & 90.000 \\
+Motores de tracción PGM36-555 (se montan dos, uno por lado; la fila conserva el conjunto de tres) & 1 & 277.200 & 277.200 \\
+Motor paso a paso de carcasa NEMA 23 con reductor para el eje de torreta & 1 & 207.900 & 207.900 \\
+Motor paso a paso de carcasa NEMA 17 para el eje de \textit{yaw} & 1 & 74.250 & 74.250 \\
+Driver A4988 del motor de \textit{yaw} & 1 & 6.428 & 6.428 \\
+Placa de interfaz Arduino Nano (el registro de componentes no indica RP2040) & 1 & 225.000 & 225.000 \\
+Cámara USB HD para adquisición de video en tiempo real & 1 & 43.500 & 43.500 \\
+Kit de fijación mecánica (varillas roscadas, tuercas y arandelas) & 1 & 43.121 & 43.121 \\
+Filamento PLA para fabricación aditiva (bobinas de 1 kg) & 7 & 27.000 & 189.000 \\
+Rodamientos radiales sellados para ejes (pack x10, tipo 6202-2RS) & 1 & 36.000 & 36.000 \\
+Consumo eléctrico de impresión 3D (40 h de operación, Ender 3) & 1 & 3.542 & 3.542 \\
 \midrule
-\textbf{Total estimado del prototipo} &  &  & \textbf{1.694.758} \\
+\textbf{Total estimado del prototipo} &  &  & \textbf{2.656.868} \\
 \bottomrule
 \end{tabular}
 \caption{Estimación de costos de componentes principales del prototipo.}

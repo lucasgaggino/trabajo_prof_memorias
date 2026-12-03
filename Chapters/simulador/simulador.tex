@@ -8,7 +8,7 @@ Para lograr este objetivo, se optó por desarrollar un entorno de simulación ro
 \begin{itemize}
     \item Realismo visual y físico: UE5 ofrece capacidades gráficas de vanguardia y un motor de físicas avanzado. Esto permite recrear escenarios de operación con un alto grado de fidelidad, lo que es crucial para validar algoritmos de visión computacional y la interacción del robot con el entorno. Se pueden simular diversas condiciones de iluminación, terrenos y obstáculos que el robot podría encontrar en un despliegue real.
     \item Flexibilidad y extensibilidad: El motor proporciona un amplio conjunto de herramientas y la posibilidad de programación en C++, lo que permite una personalización profunda del entorno de simulación. Esto facilita la integración de modelos específicos del robot, sensores (como cámaras, LiDAR) y actuadores, así como la implementación de lógicas de comportamiento complejas para los objetivos y otros agentes en el simulador.
-    \item Generación de datos sintéticos: Una ventaja significativa es la capacidad de generar grandes volúmenes de datos sintéticos etiquetados. Estos datos son invaluables para el entrenamiento y la validación de los modelos de aprendizaje automático utilizados en el sistema de identificación de objetivos, reduciendo la dependencia de la recolección de datos en el mundo real, que puede ser costosa y peligrosa en un contexto militar.
+    \item Escena para medir la transferencia: el detector se ajusta con fotografías reales. El video renderizado en UE5 sirve para medir esa transferencia, no como conjunto de entrenamiento.
     \item Iteración rápida: La naturaleza interactiva de un motor de videojuegos permite realizar pruebas y ajustes de manera ágil. Se pueden modificar parámetros del robot, del entorno o de la misión y observar los resultados de forma inmediata, acelerando el ciclo de desarrollo y depuración.
     \item Soporte comunitario y documentación: UE5 cuenta con una vasta comunidad de desarrolladores y una extensa documentación, lo que facilita la resolución de problemas y el aprendizaje de funcionalidades avanzadas.
 \end{itemize}
@@ -21,6 +21,4 @@ El simulador desarrollado permite configurar diferentes escenarios de misión, v
 \caption{Captura del entorno de simulación en UE5.}
 \label{fig:simulador_entorno}
 \end{figure}
-%TODO agregar mas imagenes
-
-En resumen, la utilización de UE5 como base para el simulador ha proporcionado una plataforma potente y adaptable, esencial para el desarrollo, prueba y validación iterativa del sistema robótico militar propuesto en esta tesis. Permite emular con precisión las condiciones operativas y evaluar el desempeño de los algoritmos de visión computacional y aprendizaje automático en un entorno seguro y controlado antes de su implementación en el prototipo físico.
+En resumen, la utilización de UE5 como base para el simulador ha proporcionado una plataforma potente y adaptable, esencial para el desarrollo, la prueba y la validación iterativa del sistema descrito en este trabajo profesional. Permite emular con precisión las condiciones operativas y evaluar el desempeño de los algoritmos de visión computacional y aprendizaje automático en un entorno seguro y controlado antes de su implementación en el prototipo físico.

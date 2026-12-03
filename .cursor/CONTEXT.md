@@ -255,6 +255,12 @@ pdflatex memorianueva.tex
 pdflatex memorianueva.tex
 ```
 
+Un solo comando, desde la raiz del repo:
+
+```bat
+pdflatex -interaction=nonstopmode memorianueva.tex && bibtex memorianueva && pdflatex -interaction=nonstopmode memorianueva.tex && pdflatex -interaction=nonstopmode memorianueva.tex
+```
+
 **Dependencias TeXLive:** `texlive-lang-spanish`, `texlive-latex-extra`, `texlive-bibtex-extra`, `texlive-science`, paquetes `float`, `graphicx`, `hyperref`, `amsmath`, `eso-pic`.
 
 **No versionar:** `*.aux`, `*.log`, `*.toc`, `*.lof`, `*.lot`, `*.out`, `*.bbl`, `*.blg`, `*.run.xml`, PDFs generados.

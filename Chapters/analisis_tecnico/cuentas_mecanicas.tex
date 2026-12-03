@@ -1,7 +1,7 @@
 \section{Dimensionamiento mecánico}
 \label{sec:cuentas_mecanicas}
 
-Esta sección reúne las cuentas del prototipo construido y las de un modelo productivo. El prototipo es una prueba de concepto con chasis impreso. El modelo productivo lleva chasis y torreta de metal, engranajes metálicos y una escopeta semiautomática calibre 12. Las cifras son de tres clases: una prueba, la ficha de un componente, o una hipótesis de cálculo. Las hipótesis están en la Tabla~\ref{tab:hipotesis_cuentas}. Los $25\ \text{kg}$ de la selección de componentes son el requerimiento de diseño.
+Esta sección reúne las cuentas del prototipo construido y las de un modelo productivo. El prototipo es una prueba de concepto con chasis impreso. El modelo productivo lleva chasis y torreta de metal, engranajes metálicos y una escopeta semiautomática calibre 12. Esa escopeta no es el efector del prototipo construido: el prototipo se costea y se ensaya con una marcadora neumática de airsoft. Las cifras son de tres clases: una prueba, la ficha de un componente, o una hipótesis de cálculo. Las hipótesis están en la Tabla~\ref{tab:hipotesis_cuentas}. Los $25\ \text{kg}$ de la selección de componentes son el requerimiento de diseño.
 
 \begin{table}[H]
 \centering
@@ -30,7 +30,7 @@ La selección de componentes fija un robot de $60 \times 60 \times 60\ \text{cm}
 
 Lo medido queda por debajo de esa velocidad y separa los dos ejes de la torreta. El crucero en plano es de $0{,}45\ \text{m/s}$ ($1{,}62\ \text{km/h}$, 34,4 rpm de rueda), frente a $0{,}589\ \text{m/s}$ teóricos a 45 rpm (Sección~\ref{sec:prueba_velocidad}). En $7^\circ$ la velocidad media es de $0{,}30\ \text{m/s}$, y el prototipo supera obstáculos de $7\ \text{cm}$ (Sección~\ref{sec:prueba_movilidad}). A lazo abierto la torreta recorre el \textit{yaw} a $34{,}8\ \text{deg/s}$ y el \textit{pitch} a $7{,}3\ \text{deg/s}$ (Sección~\ref{sec:prueba_canon}). El disparo ensayado es el blanco de papel a $10\ \text{m}$ (Sección~\ref{sec:prueba_disparo}).
 
-El modelo productivo se dimensiona para la estructura de metal y el arma de calibre 12, y para el desempeño que la prueba de concepto no alcanza. En plano se mantiene el requerimiento de $3\ \text{km/h}$. En $7^\circ$ se pide no menos de $0{,}5\ \text{m/s}$, por encima de los $0{,}30\ \text{m/s}$ medidos. En la torreta se piden no menos de $30\ \text{deg/s}$ en los dos ejes. Con la hipótesis de cruce de la Tabla~\ref{tab:hipotesis_cuentas},
+El modelo productivo se dimensiona para la estructura de metal y el arma de calibre 12, y para el desempeño que la prueba de concepto no alcanza. En plano se mantiene el requerimiento de $3\ \text{km/h}$. En $7^\circ$ se pide no menos de $0{,}5\ \text{m/s}$, por encima de los $0{,}30\ \text{m/s}$ medidos. En la torreta se piden no menos de $30\ \text{deg/s}$ en los dos ejes. Con la hipótesis de cruce de la Tabla~\ref{tab:hipotesis_cuentas}, donde $v = 10\ \text{m/s}$ es la velocidad tangencial del dron y $R = 20\ \text{m}$ es la distancia al eje de la torreta,
 \[
 \omega = \frac{v}{R} = \frac{10}{20} = 0{,}50\ \text{rad/s} \approx 29\ \text{deg/s}.
 \]
@@ -46,7 +46,7 @@ El radio de la rueda es $r = 0{,}125\ \text{m}$. El empuje de los dos motores al
 \[
 F = \frac{2T}{r} = \frac{2 \times 2{,}35}{0{,}125} = 37{,}6\ \text{N}.
 \]
-Sobre $25\ \text{kg}$ y $7^\circ$, la componente del peso es $mg\sin 7^\circ = 29{,}9\ \text{N}$. Con el coeficiente de la Tabla~\ref{tab:hipotesis_cuentas}, la rodadura suma $C_{rr} mg\cos 7^\circ = 7{,}3\ \text{N}$. La suma es $37{,}2\ \text{N}$, al nivel del empuje nominal. La pendiente medida a $0{,}30\ \text{m/s}$, por debajo del crucero de plano, es coherente con ese par. El crucero de $0{,}45\ \text{m/s}$ corresponde a 34,4 rpm, por debajo de las 45 rpm de la ficha. Al descontar el rendimiento de la cadena, el empuje baja a $35{,}7\ \text{N}$ y la pendiente queda apenas por encima del par nominal.
+Sobre $25\ \text{kg}$ y $7^\circ$, la componente del peso es $mg\sin 7^\circ = 29{,}9\ \text{N}$, donde $m$ es la masa y $g$ la aceleración de la gravedad. Con el coeficiente de rodadura $C_{rr} = 0{,}03$ de la Tabla~\ref{tab:hipotesis_cuentas}, la rodadura suma $C_{rr} mg\cos 7^\circ = 7{,}3\ \text{N}$. La suma es $37{,}2\ \text{N}$, al nivel del empuje nominal. La pendiente medida a $0{,}30\ \text{m/s}$, por debajo del crucero de plano, es coherente con ese par. El crucero de $0{,}45\ \text{m/s}$ corresponde a 34,4 rpm, por debajo de las 45 rpm de la ficha. Al descontar el rendimiento de la cadena, el empuje baja a $35{,}7\ \text{N}$ y la pendiente queda apenas por encima del par nominal.
 
 A $3\ \text{km/h}$ ($0{,}833\ \text{m/s}$) la rueda gira a
 \[
@@ -99,7 +99,7 @@ Con $m = 38{,}9\ \text{kg}$, dos motores y el rendimiento de la cadena, el par q
 \[
 T = \frac{r}{n\,\eta}\left(mg\sin\theta + C_{rr} mg\cos\theta + ma\right),
 \]
-con $n = 2$ y $\eta = 0{,}95$. En plano, a $3\ \text{km/h}$ y con la aceleración de la tabla, la fuerza es $30{,}9\ \text{N}$ y el par por motor es $2{,}0\ \text{N·m}$, a 64 rpm de rueda. El par nominal actual, $2{,}35\ \text{N·m}$, cubre esa cifra. El régimen no: 64 rpm superan las 58 rpm en vacío de la ficha. En $7^\circ$, a $0{,}5\ \text{m/s}$ y sin acelerar, la fuerza es $57{,}9\ \text{N}$ y el par por motor es $3{,}8\ \text{N·m}$, a 38 rpm. Ese régimen entra en las 45 rpm nominales, y el par no: $3{,}8\ \text{N·m}$ supera los $2{,}35\ \text{N·m}$ de la ficha. El máximo de $7{,}85\ \text{N·m}$ lo cubriría en la corriente de pérdida de la ficha, que no es un régimen de marcha. Hace falta un par continuo de unos $3{,}8\ \text{N·m}$ por lado, a no menos de 64 rpm de rueda para los $3\ \text{km/h}$.
+donde $r = 0{,}125\ \text{m}$ es el radio de la rueda, $n = 2$ es la cantidad de motores, $\eta = 0{,}95$ es el rendimiento de la cadena, $\theta$ es la pendiente, $a$ es la aceleración de diseño de la Tabla~\ref{tab:hipotesis_cuentas} y $C_{rr}$ es el mismo coeficiente de rodadura. En plano, a $3\ \text{km/h}$ y con la aceleración de la tabla, la fuerza es $30{,}9\ \text{N}$ y el par por motor es $2{,}0\ \text{N·m}$, a 64 rpm de rueda. El par nominal actual, $2{,}35\ \text{N·m}$, cubre esa cifra. El régimen no: 64 rpm superan las 58 rpm en vacío de la ficha. En $7^\circ$, a $0{,}5\ \text{m/s}$ y sin acelerar, la fuerza es $57{,}9\ \text{N}$ y el par por motor es $3{,}8\ \text{N·m}$, a 38 rpm. Ese régimen entra en las 45 rpm nominales, y el par no: $3{,}8\ \text{N·m}$ supera los $2{,}35\ \text{N·m}$ de la ficha. El máximo de $7{,}85\ \text{N·m}$ lo cubriría en la corriente de pérdida de la ficha, que no es un régimen de marcha. Hace falta un par continuo de unos $3{,}8\ \text{N·m}$ por lado, a no menos de 64 rpm de rueda para los $3\ \text{km/h}$.
 
 En la torreta, el arma cargada pesa $3{,}2\ \text{kg}$. Con el centro de masa de la tabla, el par estático sobre el \textit{pitch} es
 \[

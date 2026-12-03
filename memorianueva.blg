@@ -5,6 +5,26 @@ Reallocating 'name_of_file' (item size: 1) to 9 items.
 The style file: biblatex.bst
 Reallocating 'name_of_file' (item size: 1) to 17 items.
 Reallocating 'name_of_file' (item size: 1) to 11 items.
+Reallocating 'name_of_file' (item size: 1) to 12 items.
+A level-1 auxiliary file: portada.aux
+Reallocating 'name_of_file' (item size: 1) to 26 items.
+A level-1 auxiliary file: Chapters/presentacion.aux
+Reallocating 'name_of_file' (item size: 1) to 34 items.
+A level-1 auxiliary file: Chapters/introduccion_teorica.aux
+Reallocating 'name_of_file' (item size: 1) to 30 items.
+A level-1 auxiliary file: Chapters/analisis_tecnico.aux
+Reallocating 'name_of_file' (item size: 1) to 30 items.
+A level-1 auxiliary file: Chapters/analisis_mercado.aux
+Reallocating 'name_of_file' (item size: 1) to 23 items.
+A level-1 auxiliary file: Chapters/prototipo.aux
+Reallocating 'name_of_file' (item size: 1) to 23 items.
+A level-1 auxiliary file: Chapters/simulador.aux
+Reallocating 'name_of_file' (item size: 1) to 34 items.
+A level-1 auxiliary file: Chapters/pruebas_y_resultados.aux
+Reallocating 'name_of_file' (item size: 1) to 26 items.
+A level-1 auxiliary file: Chapters/conclusiones.aux
+Reallocating 'name_of_file' (item size: 1) to 25 items.
+A level-1 auxiliary file: Appendices/AppendixA.aux
 Reallocating 'glb_str_end' (item size: 4) to 20 items.
 Reallocating 'glb_str_ptr' (item size: 4) to 20 items.
 Reallocating 'global_strs' (item size: 1) to 4000000 items.
@@ -20,49 +40,50 @@ Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'field_info' (item size: 4) to 13400 items.
 Database file #1: memorianueva-blx.bib
 Database file #2: references.bib
 Biblatex version: 3.19
 Reallocating 'wiz_functions' (item size: 4) to 9000 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
-You've used 1 entry,
+You've used 60 entries,
             6399 wiz_defined-function locations,
-            1203 strings with 8995 characters,
-and the built_in function-call counts, 1534 in all, are:
-= -- 73
-> -- 70
-< -- 1
-+ -- 49
-- -- 28
-* -- 32
-:= -- 370
+            1553 strings with 19959 characters,
+and the built_in function-call counts, 519878 in all, are:
+= -- 42720
+> -- 10223
+< -- 1999
++ -- 17889
+- -- 5487
+* -- 34147
+:= -- 60859
 add.period$ -- 0
-call.type$ -- 1
-change.case$ -- 0
-chr.to.int$ -- 42
-cite$ -- 0
-duplicate$ -- 11
-empty$ -- 104
-format.name$ -- 0
-if$ -- 325
+call.type$ -- 60
+change.case$ -- 1191
+chr.to.int$ -- 354
+cite$ -- 118
+duplicate$ -- 52511
+empty$ -- 43989
+format.name$ -- 4031
+if$ -- 102466
 int.to.chr$ -- 0
-int.to.str$ -- 0
+int.to.str$ -- 161
 missing$ -- 0
-newline$ -- 20
-num.names$ -- 0
-pop$ -- 47
+newline$ -- 1945
+num.names$ -- 3119
+pop$ -- 21787
 preamble$ -- 1
-purify$ -- 0
+purify$ -- 1605
 quote$ -- 0
-skip$ -- 78
+skip$ -- 11895
 stack$ -- 0
-substring$ -- 154
-swap$ -- 1
-text.length$ -- 20
+substring$ -- 80244
+swap$ -- 8837
+text.length$ -- 1384
 text.prefix$ -- 0
 top$ -- 1
-type$ -- 22
+type$ -- 2013
 warning$ -- 0
-while$ -- 64
+while$ -- 6956
 width$ -- 0
-write$ -- 20
+write$ -- 1886
